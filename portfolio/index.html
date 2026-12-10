@@ -343,8 +343,138 @@
         </dialog>
       </section>
 
-      <!-- SHARED SECTIONS under every tab: Skills, About + Education, Certifications, Footer (added in later steps) -->
+      <!-- SHARED SECTIONS (shown under every tab) -->
+      <section class="skills" aria-labelledby="skills-title">
+        <h2 class="script script--teal section-title" id="skills-title">
+          Skills
+        </h2>
+        <ul class="skills__list" id="skills-list"></ul>
+      </section>
+
+      <div class="about-grid">
+        <section class="card about" aria-labelledby="about-title">
+          <h2 class="script script--teal card__title" id="about-title">
+            Get To Know Me
+          </h2>
+          <p>
+            Cum laude IT graduate with technical and software support experience
+            for hospital and government clients. I train users, write
+            documentation, and help departments get new systems signed off. I’m
+            also growing my skills in networking and web development.
+          </p>
+          <ul class="contact">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"
+                />
+              </svg>
+              <a href="mailto:kawiltg02@gmail.com">kawiltg02@gmail.com</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"
+                />
+              </svg>
+              <span>Cainta, Rizal</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+                />
+              </svg>
+              <a href="tel:+639928766045">0992 876 6045</a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card education" aria-labelledby="edu-title">
+          <h2 class="script script--teal card__title" id="edu-title">
+            My Education
+          </h2>
+          <div class="education__row">
+            <svg class="education__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z"
+              />
+            </svg>
+            <div>
+              <h3>Bachelor of Science Major in Information Technology</h3>
+              <p class="education__school">
+                Technological Institute of the Philippines (Quezon City)
+              </p>
+              <p class="education__meta">
+                <span class="badge">Cum Laude</span>
+                <strong>2021 - 2025</strong>
+              </p>
+            </div>
+          </div>
+          <ul class="education__list">
+            <li>
+              Dean’s Lister for 4 consecutive years; one-time VPAA’s Lister
+            </li>
+            <li>
+              TIP-QC Representative for AUN-QA and ABET Accreditation (3rd and
+              4th year)
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="certs" aria-labelledby="certs-title">
+        <h2 class="script script--yellow section-title" id="certs-title">
+          Certifications
+        </h2>
+        <div class="certs__stage">
+          <button
+            class="certs__arrow"
+            id="certs-prev"
+            type="button"
+            aria-label="Previous certificates"
+          >
+            &lt;
+          </button>
+          <ul class="certs__track" id="certs-track"></ul>
+          <button
+            class="certs__arrow"
+            id="certs-next"
+            type="button"
+            aria-label="Next certificates"
+          >
+            &gt;
+          </button>
+        </div>
+      </section>
+
+      <dialog class="lightbox" id="cert-dialog">
+        <button class="lightbox__close" type="button" aria-label="Close">
+          &times;
+        </button>
+        <img id="cert-dialog-img" alt="" />
+        <p id="cert-dialog-title"></p>
+      </dialog>
     </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Karylle DC Buendia</p>
+      <p class="footer__links">
+        <a href="mailto:kawiltg02@gmail.com">Email</a>
+        <a
+          href="https://www.linkedin.com/in/buendia-karylle-2049b936a"
+          target="_blank"
+          rel="noopener"
+          >LinkedIn</a
+        >
+        <a
+          href="https://github.com/karylle-buendia"
+          target="_blank"
+          rel="noopener"
+          >GitHub</a
+        >
+      </p>
+    </footer>
     <script src="js/main.js"></script>
   </body>
 </html>

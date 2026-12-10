@@ -350,3 +350,111 @@ lightbox.addEventListener("click", (e) => {
 });
 
 setFilter("All");
+
+// Skills: edit this list. Icons go in assets/images/skills/ (file name = icon below)
+const SKILLS = [
+  { name: "Cisco Packet Tracer", icon: "packet-tracer.png" },
+  { name: "Wireshark", icon: "wireshark.png" },
+  { name: "Microsoft 365", icon: "microsoft-365.png" },
+  { name: "Postman", icon: "postman.png" },
+  { name: "MySQL", icon: "mysql.png" },
+  { name: "Asana", icon: "asana.png" },
+  { name: "Cisco IOS", icon: "cisco-ios.png" },
+  { name: "AnyDesk", icon: "anydesk.png" },
+  { name: "SAP S/4HANA", icon: "sap-s4hana.png" },
+  { name: "HTML & CSS", icon: "html-css.png" },
+];
+const skillsList = document.getElementById("skills-list");
+SKILLS.forEach((s) => {
+  const li = document.createElement("li");
+  const img = document.createElement("img");
+  img.src = "assets/images/skills/" + s.icon;
+  img.alt = "";
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = "assets/images/skills/skill-placeholder.svg";
+  };
+  li.append(img, document.createTextNode(s.name));
+  skillsList.appendChild(li);
+});
+
+// Certifications: edit this list. Images go in assets/images/certificates/
+const CERTS = [
+  {
+    file: "cert-01.jpg",
+    title: "Networking Basics (Cisco NetAcad and DICT, 2026)",
+  },
+  {
+    file: "cert-02.jpg",
+    title:
+      "Networking Devices and Initial Configuration (Cisco NetAcad and DICT, 2026)",
+  },
+  {
+    file: "cert-03.jpg",
+    title:
+      "Network Addressing and Basic Troubleshooting (Cisco NetAcad and DICT, 2026)",
+  },
+  {
+    file: "cert-04.jpg",
+    title: "Network Support and Security (Cisco NetAcad and DICT, 2026)",
+  },
+  {
+    file: "cert-05.jpg",
+    title:
+      "AI Fundamentals: Foundation for Understanding AI (Cisco NetAcad and IBM, 2026)",
+  },
+  {
+    file: "cert-06.jpg",
+    title:
+      "AI Fundamentals: Language and Vision in AI (Cisco NetAcad and IBM, 2026)",
+  },
+  {
+    file: "cert-07.jpg",
+    title: "Digital Safety and Security Awareness (Cisco NetAcad, 2026)",
+  },
+];
+const certsTrack = document.getElementById("certs-track");
+const certDialog = document.getElementById("cert-dialog");
+CERTS.forEach((c) => {
+  const li = document.createElement("li");
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "cert-card";
+  const img = document.createElement("img");
+  img.src = "assets/images/certificates/" + c.file;
+  img.alt = "Certificate: " + c.title;
+  img.loading = "lazy";
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = "assets/images/placeholder.svg";
+  };
+  const label = document.createElement("span");
+  label.textContent = c.title;
+  btn.append(img, label);
+  btn.addEventListener("click", () => {
+    const big = document.getElementById("cert-dialog-img");
+    big.src = img.src;
+    big.alt = img.alt;
+    document.getElementById("cert-dialog-title").textContent = c.title;
+    certDialog.showModal();
+  });
+  li.appendChild(btn);
+  certsTrack.appendChild(li);
+});
+const certStep = () => certsTrack.clientWidth * 0.8;
+document
+  .getElementById("certs-prev")
+  .addEventListener("click", () =>
+    certsTrack.scrollBy({ left: -certStep(), behavior: "smooth" }),
+  );
+document
+  .getElementById("certs-next")
+  .addEventListener("click", () =>
+    certsTrack.scrollBy({ left: certStep(), behavior: "smooth" }),
+  );
+certDialog
+  .querySelector(".lightbox__close")
+  .addEventListener("click", () => certDialog.close());
+certDialog.addEventListener("click", (e) => {
+  if (e.target === certDialog) certDialog.close();
+});
