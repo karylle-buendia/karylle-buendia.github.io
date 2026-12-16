@@ -1,439 +1,458 @@
-// Tab switching: Home / Experience / Library
-const tabsNav = document.querySelector(".tabs");
-const tabs = document.querySelectorAll(".tab");
-const panels = document.querySelectorAll(".panel");
+/* Karylle DC Buendia | portfolio v2
+   Sections: 1 Helpers | 2 Rollout stages | 3 Skills | 4 Field notes | 5 Certifications | 6 Email menu | 7 Scroll reveal
+   To change content, edit the lists STAGES, SKILLS, PHOTOS and CERTS. */
 
-function showTab(name) {
-  if (!document.getElementById("panel-" + name)) name = "home";
-  tabs.forEach((tab) => {
-    tab.setAttribute("aria-selected", String(tab.dataset.tab === name));
-  });
-  panels.forEach((panel) => {
-    panel.hidden = panel.id !== "panel-" + name;
-  });
-  tabsNav.dataset.active = name;
+document.documentElement.classList.add("js");
+
+/* ---------- 1. Helpers ---------- */
+const EMAIL = "kawiltg02@gmail.com";
+const IMAGES = "assets/images/";
+const PLACEHOLDER = IMAGES + "placeholder.svg";
+const $ = (id) => document.getElementById(id);
+
+/** Create an <img> that falls back to the placeholder if the file is missing. */
+function createImage(src, alt) {
+  const img = new Image();
+  img.src = src;
+  img.alt = alt;
+  img.loading = "lazy";
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = PLACEHOLDER;
+  };
+  return img;
 }
 
-tabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    showTab(tab.dataset.tab);
-    history.replaceState(null, "", "#" + tab.dataset.tab);
-  });
-});
-
-showTab(location.hash.replace("#", "") || "home");
-
-// Experience folders: open a popup with the folder's bullet list
-const dialog = document.getElementById("folder-dialog");
-const dialogTitle = document.getElementById("folder-dialog-title");
-const dialogList = document.getElementById("folder-dialog-list");
-
-document.querySelectorAll(".folder__btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    dialogTitle.textContent = btn.querySelector("h3").textContent;
-    dialogList.innerHTML =
-      btn.parentElement.querySelector(".folder__detail").innerHTML;
-    dialog.showModal();
-  });
-});
-dialog
-  .querySelector(".folder-dialog__close")
-  .addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", (e) => {
-  if (e.target === dialog) dialog.close();
-});
-
-// Library: edit captions and categories here. Photos live in assets/images/library/
-const PHOTOS = [
+/* ---------- 2. Rollout stages (case study) ---------- */
+const STAGES = [
   {
-    file: "photo-01.jpg",
-    cat: "Meetings",
-    caption: "Project meeting with the NKTI team",
+    num: "01",
+    title: "Prepare",
+    heading: "Set the system up for each department",
+    points: [
+      "Configured access, logins, user accounts and department master data",
+      "Escalated developer-only changes to SRIT, the system developer",
+      "Wrote user guides, system documentation and simulation reports",
+    ],
   },
   {
-    file: "photo-02.jpg",
+    num: "02",
+    title: "Train",
+    heading: "Teach the people who will use it",
+    points: [
+      "Heads and 1-2 staff across 17 laboratory sections",
+      "About 5-7 Operating Room staff",
+      "2-3 nurses per ward across roughly 13 wards, plus 3-5 other departments",
+    ],
+  },
+  {
+    num: "03",
+    title: "Support",
+    heading: "Stay close once it goes live",
+    points: [
+      "Set up 2-3 lab barcode printers (HPRT XT100, Zebra): software, label alignment, print clarity",
+      "Relayed user feedback to SRIT immediately and reported department status",
+      "Traced failed data retrieval with Postman, JSON and MySQL; monitored data migration over AnyDesk",
+    ],
+  },
+  {
+    num: "04",
+    title: "Sign off",
+    heading: "Close the loop with every department",
+    points: [
+      "Led Terms of Reference (TOR) sign-off for clinical and ancillary departments",
+      "Full or conditional sign-off from roughly 75-80% of 60-65 departments",
+      "Took part in the validation protocol with each laboratory section",
+    ],
+  },
+];
+
+const stageButtons = $("steps");
+const stagePanel = $("panel");
+
+function showStage(index) {
+  [...stageButtons.children].forEach((button, i) =>
+    button.setAttribute("aria-selected", String(i === index)),
+  );
+  const stage = STAGES[index];
+  stagePanel.innerHTML = `
+    <div><p class="mono">Stage ${stage.num}</p><h3>${stage.heading}</h3></div>
+    <ul>${stage.points.map((point) => `<li>${point}</li>`).join("")}</ul>`;
+}
+
+STAGES.forEach((stage, index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "step";
+  button.setAttribute("role", "tab");
+  button.innerHTML = `<span class="mono">${stage.num}</span><b>${stage.title}</b>`;
+  button.addEventListener("click", () => showStage(index));
+  stageButtons.append(button);
+});
+showStage(0);
+
+/* ---------- 3. Skills ---------- */
+const SKILLS = [
+  "Cisco Packet Tracer",
+  "Wireshark",
+  "Cisco IOS",
+  "TCP/IP & VLANs",
+  "Postman",
+  "JSON",
+  "MySQL",
+  "Asana",
+  "AnyDesk",
+  "Remote Desktop",
+  "SAP S/4HANA",
+  "Microsoft 365",
+  "Google Workspace",
+  "HTML5 & CSS3",
+  "Windows 10/11",
+];
+
+$("pills").replaceChildren(
+  ...SKILLS.map((skill) => {
+    const item = document.createElement("li");
+    item.textContent = skill;
+    return item;
+  }),
+);
+
+/* ---------- 4. Field notes (photo mosaic, full gallery, lightbox) ---------- */
+// Files live in assets/images/library/photo-<id>.jpg
+const PHOTOS = [
+  { id: "01", cat: "Meetings", caption: "Project meeting with the NKTI team" },
+  {
+    id: "02",
     cat: "Meetings",
     caption: "Coordination meeting with the system team",
   },
   {
-    file: "photo-03.jpg",
+    id: "03",
     cat: "Trainings",
     caption: "Hands-on training at the workstation",
   },
   {
-    file: "photo-04.jpg",
+    id: "04",
     cat: "Data Center",
-    caption:
-      "Placing storage in National Kidney Transplant Institute Data Center",
+    caption: "Placing storage in the NKTI data center",
   },
   {
-    file: "photo-05.jpg",
+    id: "05",
     cat: "Data Center",
     caption: "Working inside the data center rack",
   },
   {
-    file: "photo-07.jpg",
+    id: "07",
     cat: "Data Center",
     caption: "Storage installation in the data center",
   },
   {
-    file: "photo-08.jpg",
+    id: "08",
     cat: "Trainings",
     caption: "Setting up for a system presentation",
   },
   {
-    file: "photo-09.jpg",
+    id: "09",
     cat: "Trainings",
     caption: "Hospital system demonstration for end users",
   },
   {
-    file: "photo-10.jpg",
+    id: "10",
     cat: "Trainings",
     caption: "Presenting the system to clinical staff",
   },
-  { file: "photo-12.jpg", cat: "Trainings", caption: "Orientation session" },
+  { id: "12", cat: "Trainings", caption: "Orientation session" },
+  { id: "14", cat: "Meetings", caption: "Department coordination meeting" },
+  { id: "15", cat: "Meetings", caption: "Department coordination meeting" },
   {
-    file: "photo-14.jpg",
-    cat: "Meetings",
-    caption: "Department coordination meeting",
-  },
-  {
-    file: "photo-15.jpg",
-    cat: "Meetings",
-    caption: "Department coordination meeting",
-  },
-  {
-    file: "photo-16.jpg",
+    id: "16",
     cat: "On-site",
     caption: "On-site support at the laboratory counter",
   },
   {
-    file: "photo-18.jpg",
+    id: "18",
     cat: "On-site",
     caption: "Going through the system with laboratory staff",
   },
   {
-    file: "photo-19.jpg",
+    id: "19",
     cat: "On-site",
     caption: "Going through the system with laboratory staff",
   },
-  { file: "photo-20.jpg", cat: "Meetings", caption: "Project meeting" },
+  { id: "20", cat: "Meetings", caption: "Project meeting" },
   {
-    file: "photo-21.jpg",
+    id: "21",
     cat: "On-site",
     caption: "Showing nursing staff the system at the ward station",
   },
   {
-    file: "photo-22.jpg",
+    id: "22",
     cat: "On-site",
     caption: "Setting up the barcode label printer for the laboratory",
   },
   {
-    file: "photo-23.jpg",
+    id: "23",
     cat: "On-site",
     caption: "Label printer and system walkthrough with laboratory staff",
   },
   {
-    file: "photo-24.jpg",
+    id: "24",
     cat: "On-site",
     caption: "Training nursing staff on the ward computers",
   },
   {
-    file: "photo-25.jpg",
+    id: "25",
     cat: "On-site",
     caption: "Walking the ward team through the system",
   },
   {
-    file: "photo-26.jpg",
+    id: "26",
     cat: "On-site",
     caption: "Explaining the system screen to a nurse",
   },
+  { id: "27", cat: "On-site", caption: "Hands-on help at the nurses’ station" },
+  { id: "28", cat: "On-site", caption: "Answering questions from ward staff" },
   {
-    file: "photo-27.jpg",
-    cat: "On-site",
-    caption: "Hands-on help at the nurses’ station",
-  },
-  {
-    file: "photo-28.jpg",
-    cat: "On-site",
-    caption: "Answering questions from ward staff",
-  },
-  {
-    file: "photo-29.jpg",
+    id: "29",
     cat: "On-site",
     caption: "Pointing out system features to ward staff",
   },
   {
-    file: "photo-30.jpg",
+    id: "30",
     cat: "On-site",
     caption: "One-on-one support at the nurses’ station",
   },
+  { id: "31", cat: "On-site", caption: "On-site support at the ward" },
   {
-    file: "photo-31.jpg",
-    cat: "On-site",
-    caption: "On-site support at the ward",
-  },
-  {
-    file: "photo-32.jpg",
+    id: "32",
     cat: "On-site",
     caption: "Going over the system with ward staff",
   },
+  { id: "33", cat: "On-site", caption: "Following up with ward staff" },
   {
-    file: "photo-33.jpg",
-    cat: "On-site",
-    caption: "Following up with ward staff",
-  },
-  {
-    file: "photo-34.jpg",
+    id: "34",
     cat: "Interns",
     caption: "Intern batch with their certificates of completion",
   },
   {
-    file: "photo-35.jpg",
+    id: "35",
     cat: "Trainings",
     caption: "Training session in the training room",
   },
+  { id: "36", cat: "Trainings", caption: "Fiber optic splicing demonstration" },
   {
-    file: "photo-36.jpg",
-    cat: "Trainings",
-    caption: "Fiber optic splicing demonstration",
-  },
-  {
-    file: "photo-37.jpg",
+    id: "37",
     cat: "Trainings",
     caption: "Hospital system training for new users",
   },
+  { id: "39", cat: "On-site", caption: "System demo with ward staff" },
   {
-    file: "photo-39.jpg",
-    cat: "On-site",
-    caption: "System demo with ward staff",
-  },
-  {
-    file: "photo-40.jpg",
+    id: "40",
     cat: "On-site",
     caption: "Group walkthrough of the system with ward staff",
   },
   {
-    file: "photo-41.jpg",
+    id: "41",
     cat: "On-site",
     caption: "Supporting nursing staff at the ward station",
   },
   {
-    file: "photo-42.jpg",
+    id: "42",
     cat: "On-site",
     caption: "Walking ward staff through the system",
   },
   {
-    file: "photo-43.jpg",
+    id: "43",
     cat: "Meetings",
     caption: "Presentation to hospital department staff",
   },
-  {
-    file: "photo-44.jpg",
-    cat: "Data Center",
-    caption: "Checking a network rack",
-  },
+  { id: "44", cat: "Data Center", caption: "Checking a network rack" },
 ];
-const PHOTO_DIR = "assets/images/library/";
-const FALLBACK = "assets/images/placeholder.svg";
+const FEATURED_IDS = ["04", "09", "36", "37", "07", "35", "03", "10"];
 
-const libTrack = document.getElementById("lib-track");
-const libCaption = document.getElementById("lib-caption");
-const libFilters = document.getElementById("lib-filters");
-const lightbox = document.getElementById("lightbox");
-let shown = PHOTOS;
-let current = 0;
+const lightbox = $("lb");
+const gallery = $("gallery");
+const galleryGrid = $("g-grid");
+const galleryChips = $("g-chips");
 
-function renderTrack() {
-  libTrack.innerHTML = "";
-  shown.forEach((p, i) => {
-    const img = document.createElement("img");
-    img.className = "lib__img";
-    img.src = PHOTO_DIR + p.file;
-    img.alt = p.caption;
-    img.loading = "lazy";
-    img.onerror = () => {
-      img.onerror = null;
-      img.src = FALLBACK;
-    };
-    img.addEventListener("click", () =>
-      i === current ? openLightbox() : goTo(i),
-    );
-    libTrack.appendChild(img);
-  });
-  position();
-}
+const photoSrc = (photo) => `${IMAGES}library/photo-${photo.id}.jpg`;
 
-function position() {
-  [...libTrack.children].forEach((img, i) => {
-    const o = i - current;
-    img.style.setProperty("--o", o);
-    img.style.setProperty("--a", Math.min(Math.abs(o), 2));
-    img.style.zIndex = 10 - Math.abs(o);
-    img.dataset.hidden = String(Math.abs(o) > 2);
-  });
-  libCaption.textContent = shown[current] ? shown[current].caption : "";
-}
-
-function goTo(i) {
-  current = (i + shown.length) % shown.length;
-  position();
-}
-
-function openLightbox() {
-  const p = shown[current];
-  const big = document.getElementById("lightbox-img");
-  big.src = PHOTO_DIR + p.file;
-  big.alt = p.caption;
-  document.getElementById("lightbox-caption").textContent = p.caption;
+function openPhoto(photo) {
+  $("lb-img").src = photoSrc(photo);
+  $("lb-img").alt = photo.caption;
+  $("lb-cap").textContent = photo.caption;
   lightbox.showModal();
 }
 
-function setFilter(cat) {
-  shown = cat === "All" ? PHOTOS : PHOTOS.filter((p) => p.cat === cat);
-  current = 0;
-  libFilters
-    .querySelectorAll(".chip")
-    .forEach((c) =>
-      c.setAttribute("aria-pressed", String(c.dataset.cat === cat)),
-    );
-  renderTrack();
+function createPhotoButton(photo, showCaption = false) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.append(createImage(photoSrc(photo), photo.caption));
+  if (showCaption) {
+    const caption = document.createElement("span");
+    caption.textContent = photo.caption;
+    button.append(caption);
+  } else {
+    button.title = photo.caption;
+  }
+  button.addEventListener("click", () => openPhoto(photo));
+  return button;
 }
 
-["All", ...new Set(PHOTOS.map((p) => p.cat))].forEach((cat) => {
+function showCategory(category) {
+  galleryChips
+    .querySelectorAll(".chip")
+    .forEach((chip) =>
+      chip.setAttribute("aria-pressed", String(chip.textContent === category)),
+    );
+  const matches = PHOTOS.filter(
+    (p) => category === "All" || p.cat === category,
+  );
+  galleryGrid.replaceChildren(
+    ...matches.map((photo) => createPhotoButton(photo)),
+  );
+}
+
+// Featured mosaic
+$("photos").append(
+  ...FEATURED_IDS.map((id) =>
+    createPhotoButton(
+      PHOTOS.find((p) => p.id === id),
+      true,
+    ),
+  ),
+);
+
+// Gallery filter chips
+["All", ...new Set(PHOTOS.map((p) => p.cat))].forEach((category) => {
   const chip = document.createElement("button");
   chip.type = "button";
   chip.className = "chip";
-  chip.dataset.cat = cat;
-  chip.textContent = cat;
-  chip.addEventListener("click", () => setFilter(cat));
-  libFilters.appendChild(chip);
+  chip.textContent = category;
+  chip.addEventListener("click", () => showCategory(category));
+  galleryChips.append(chip);
 });
 
-document
-  .getElementById("lib-prev")
-  .addEventListener("click", () => goTo(current - 1));
-document
-  .getElementById("lib-next")
-  .addEventListener("click", () => goTo(current + 1));
-document.addEventListener("keydown", (e) => {
-  if (document.getElementById("panel-library").hidden || lightbox.open) return;
-  if (e.key === "ArrowLeft") goTo(current - 1);
-  if (e.key === "ArrowRight") goTo(current + 1);
+$("see-all").textContent = `See all ${PHOTOS.length} photos`;
+$("see-all").addEventListener("click", () => {
+  showCategory("All");
+  gallery.showModal();
 });
-lightbox
-  .querySelector(".lightbox__close")
-  .addEventListener("click", () => lightbox.close());
-lightbox.addEventListener("click", (e) => {
-  if (e.target === lightbox) lightbox.close();
-});
+$("g-close").addEventListener("click", () => gallery.close());
+lightbox.addEventListener("click", () => lightbox.close());
 
-setFilter("All");
-
-// Skills: edit this list. Icons go in assets/images/skills/ (file name = icon below)
-const SKILLS = [
-  { name: "Cisco Packet Tracer", icon: "packet-tracer.png" },
-  { name: "Wireshark", icon: "wireshark.png" },
-  { name: "Microsoft 365", icon: "microsoft-365.png" },
-  { name: "Postman", icon: "postman.png" },
-  { name: "MySQL", icon: "mysql.png" },
-  { name: "Asana", icon: "asana.png" },
-  { name: "Cisco IOS", icon: "cisco-ios.png" },
-  { name: "AnyDesk", icon: "anydesk.png" },
-  { name: "SAP S/4HANA", icon: "sap-s4hana.png" },
-  { name: "HTML & CSS", icon: "html-css.png" },
-];
-const skillsList = document.getElementById("skills-list");
-SKILLS.forEach((s) => {
-  const li = document.createElement("li");
-  const img = document.createElement("img");
-  img.src = "assets/images/skills/" + s.icon;
-  img.alt = "";
-  img.onerror = () => {
-    img.onerror = null;
-    img.src = "assets/images/skills/skill-placeholder.svg";
-  };
-  li.append(img, document.createTextNode(s.name));
-  skillsList.appendChild(li);
-});
-
-// Certifications: edit this list. Images go in assets/images/certificates/
+/* ---------- 5. Certifications ---------- */
+// Images live in assets/images/certificates/cert-01.jpg, cert-02.jpg, ...
 const CERTS = [
+  { title: "Networking Basics", issuer: "Cisco NetAcad and DICT, 2026" },
   {
-    file: "cert-01.jpg",
-    title: "Networking Basics (Cisco NetAcad and DICT, 2026)",
+    title: "Networking Devices and Initial Configuration",
+    issuer: "Cisco NetAcad and DICT, 2026",
   },
   {
-    file: "cert-02.jpg",
-    title:
-      "Networking Devices and Initial Configuration (Cisco NetAcad and DICT, 2026)",
+    title: "Network Addressing and Basic Troubleshooting",
+    issuer: "Cisco NetAcad and DICT, 2026",
   },
   {
-    file: "cert-03.jpg",
-    title:
-      "Network Addressing and Basic Troubleshooting (Cisco NetAcad and DICT, 2026)",
+    title: "Network Support and Security",
+    issuer: "Cisco NetAcad and DICT, 2026",
   },
   {
-    file: "cert-04.jpg",
-    title: "Network Support and Security (Cisco NetAcad and DICT, 2026)",
+    title: "AI Fundamentals: Foundation for Understanding AI",
+    issuer: "Cisco NetAcad and IBM, 2026",
   },
   {
-    file: "cert-05.jpg",
-    title:
-      "AI Fundamentals: Foundation for Understanding AI (Cisco NetAcad and IBM, 2026)",
+    title: "AI Fundamentals: Language and Vision in AI",
+    issuer: "Cisco NetAcad and IBM, 2026",
   },
   {
-    file: "cert-06.jpg",
-    title:
-      "AI Fundamentals: Language and Vision in AI (Cisco NetAcad and IBM, 2026)",
-  },
-  {
-    file: "cert-07.jpg",
-    title: "Digital Safety and Security Awareness (Cisco NetAcad, 2026)",
+    title: "Digital Safety and Security Awareness",
+    issuer: "Cisco NetAcad, 2026",
   },
 ];
-const certsTrack = document.getElementById("certs-track");
-const certDialog = document.getElementById("cert-dialog");
-CERTS.forEach((c) => {
-  const li = document.createElement("li");
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "cert-card";
-  const img = document.createElement("img");
-  img.src = "assets/images/certificates/" + c.file;
-  img.alt = "Certificate: " + c.title;
-  img.loading = "lazy";
-  img.onerror = () => {
-    img.onerror = null;
-    img.src = "assets/images/placeholder.svg";
-  };
+
+const certTrack = $("c-track");
+const certDialog = $("cd");
+
+CERTS.forEach((cert, index) => {
+  const file = `cert-${String(index + 1).padStart(2, "0")}.jpg`;
+  const image = createImage(
+    `${IMAGES}certificates/${file}`,
+    `Certificate: ${cert.title}`,
+  );
+
   const label = document.createElement("span");
-  label.textContent = c.title;
-  btn.append(img, label);
-  btn.addEventListener("click", () => {
-    const big = document.getElementById("cert-dialog-img");
-    big.src = img.src;
-    big.alt = img.alt;
-    document.getElementById("cert-dialog-title").textContent = c.title;
+  const issuer = document.createElement("small");
+  issuer.textContent = cert.issuer;
+  label.append(cert.title, issuer);
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "cert";
+  button.append(image, label);
+  button.addEventListener("click", () => {
+    $("cd-img").src = image.src;
+    $("cd-img").alt = image.alt;
+    $("cd-cap").textContent = `${cert.title} (${cert.issuer})`;
     certDialog.showModal();
   });
-  li.appendChild(btn);
-  certsTrack.appendChild(li);
+
+  const item = document.createElement("li");
+  item.append(button);
+  certTrack.append(item);
 });
-const certStep = () => certsTrack.clientWidth * 0.8;
-document
-  .getElementById("certs-prev")
-  .addEventListener("click", () =>
-    certsTrack.scrollBy({ left: -certStep(), behavior: "smooth" }),
-  );
-document
-  .getElementById("certs-next")
-  .addEventListener("click", () =>
-    certsTrack.scrollBy({ left: certStep(), behavior: "smooth" }),
-  );
-certDialog
-  .querySelector(".lightbox__close")
-  .addEventListener("click", () => certDialog.close());
-certDialog.addEventListener("click", (e) => {
-  if (e.target === certDialog) certDialog.close();
+
+const scrollCerts = (direction) =>
+  certTrack.scrollBy({
+    left: direction * certTrack.clientWidth * 0.8,
+    behavior: "smooth",
+  });
+$("c-prev").addEventListener("click", () => scrollCerts(-1));
+$("c-next").addEventListener("click", () => scrollCerts(1));
+certDialog.addEventListener("click", () => certDialog.close());
+
+/* ---------- 6. Email menu (Gmail / mail app / copy) ---------- */
+const mailButton = $("mail-btn");
+const mailMenu = $("mail-menu");
+const copyButton = $("mail-copy");
+
+function setMailMenu(open) {
+  mailMenu.hidden = !open;
+  mailButton.setAttribute("aria-expanded", String(open));
+}
+
+mailButton.addEventListener("click", (event) => {
+  event.stopPropagation();
+  setMailMenu(mailMenu.hidden);
 });
+document.addEventListener("click", (event) => {
+  if (!mailMenu.contains(event.target)) setMailMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") setMailMenu(false);
+});
+
+copyButton.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(EMAIL);
+    copyButton.textContent = "Copied!";
+  } catch {
+    copyButton.textContent = EMAIL; // clipboard blocked: show the address instead
+  }
+  setTimeout(() => (copyButton.textContent = "Copy address"), 1800);
+});
+
+/* ---------- 7. Scroll reveal ---------- */
+const revealObserver = new IntersectionObserver(
+  (entries) =>
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("in");
+      revealObserver.unobserve(entry.target);
+    }),
+  { threshold: 0.15 },
+);
+document
+  .querySelectorAll(".reveal")
+  .forEach((el) => revealObserver.observe(el));

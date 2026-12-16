@@ -60,6 +60,7 @@ em {
   padding: 0 0.08em;
 }
 
+/* ===== Navigation ===== */
 nav {
   position: sticky;
   top: 0;
@@ -84,6 +85,7 @@ nav .brand {
   font-weight: 500;
 }
 
+/* ===== Dashboard (hero), mobile first. Desktop version is at the bottom ===== */
 .hero {
   display: grid;
   grid-template-columns: 1.35fr 0.65fr;
@@ -111,7 +113,9 @@ nav .brand {
   border: 2px solid var(--ink);
   border-radius: 999px;
   text-decoration: none;
+  font: inherit;
   font-weight: 600;
+  cursor: pointer;
   transition: 0.2s;
 }
 .btn--fill {
@@ -138,6 +142,7 @@ nav .brand {
   object-position: top;
 }
 
+/* ===== Key numbers ===== */
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -161,6 +166,7 @@ nav .brand {
   color: var(--mute);
 }
 
+/* ===== Dark sections (case study, skills, field notes, certifications) ===== */
 .play,
 .field,
 .band,
@@ -175,6 +181,7 @@ nav .brand {
   background: none;
   color: var(--accent);
 }
+/* ===== Case study: rollout stages ===== */
 .steps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -231,6 +238,7 @@ nav .brand {
   color: var(--accent);
 }
 
+/* ===== Toolbox cards ===== */
 .tool {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -253,6 +261,7 @@ nav .brand {
   color: var(--mute);
 }
 
+/* ===== Field notes: photo mosaic and dialogs ===== */
 .photos {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -311,6 +320,7 @@ dialog p {
   margin: 8px 4px 0;
 }
 
+/* ===== Education ===== */
 .edu {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -322,6 +332,10 @@ dialog p {
 .edu li {
   margin-bottom: 8px;
 }
+.edu h3 {
+  margin: 14px 0;
+}
+/* ===== Contact and footer ===== */
 .contact {
   background: var(--accent);
   color: var(--ink);
@@ -350,60 +364,7 @@ footer {
   gap: 8px;
 }
 
-.js .reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.7s,
-    transform 0.7s;
-}
-.js .reveal.in {
-  opacity: 1;
-  transform: none;
-}
-@media (max-width: 860px) {
-  .hero,
-  .panel,
-  .edu,
-  .tool {
-    grid-template-columns: 1fr;
-  }
-  .arch {
-    max-width: 340px;
-  }
-  .stats {
-    grid-template-columns: 1fr 1fr;
-  }
-  .stats div:nth-child(3) {
-    border-left: 0;
-    padding-left: 0;
-  }
-  .steps {
-    grid-template-columns: 1fr 1fr;
-  }
-  .photos {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 150px;
-  }
-  .photos button:nth-child(n) {
-    grid-column: auto;
-    grid-row: auto;
-  }
-  nav a:not(.brand) {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .js .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
+/* ===== Skills pills ===== */
 .band {
   padding-block: clamp(44px, 5.5vw, 120px);
 }
@@ -432,6 +393,7 @@ footer {
   color: var(--ink);
 }
 
+/* ===== See-all button and photo gallery ===== */
 .field .btn {
   margin-top: clamp(24px, 3vw, 56px);
   background: none;
@@ -519,6 +481,7 @@ footer {
   outline-offset: 2px;
 }
 
+/* ===== Certifications carousel ===== */
 .certs .cstage {
   display: flex;
   align-items: center;
@@ -594,51 +557,143 @@ footer {
   }
 }
 
-/* ---------- Dashboard (hero) fit-to-screen ---------- */
+/* ===== Scroll reveal and responsive rules ===== */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s,
+    transform 0.7s;
+}
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 860px) {
+  .hero,
+  .panel,
+  .edu,
+  .tool {
+    grid-template-columns: 1fr;
+  }
+  .arch {
+    max-width: 340px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stats div:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+  .photos {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 150px;
+  }
+  .photos button:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  nav a:not(.brand) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ===== Email menu (opens above the Email me button) ===== */
+.mail {
+  position: relative;
+}
+.mail__menu {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  z-index: 10;
+  display: grid;
+  min-width: max-content;
+  padding: 8px;
+  background: var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(20, 24, 31, 0.3);
+}
+.mail__menu[hidden] {
+  display: none;
+}
+.mail__menu a,
+.mail__menu button {
+  all: unset;
+  cursor: pointer;
+  padding: 0.7em 1.1em;
+  border-radius: 10px;
+  color: var(--paper);
+  font: 500 1rem var(--sans);
+}
+.mail__menu a:hover,
+.mail__menu button:hover,
+.mail__menu a:focus-visible,
+.mail__menu button:focus-visible {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* ===== Dashboard on desktop: hero + stats fit on one screen =====
+   --nav-h and --stats-h are the heights reserved for the nav and the stats strip.
+   If the stats get cut off at the bottom of the screen, raise --stats-h. */
 @media (min-width: 861px) {
+  :root {
+    --nav-h: 64px;
+    --stats-h: 14vh;
+  }
+
   .hero {
     grid-template-columns: 1fr auto;
-    align-items: start;
-    padding-top: clamp(20px, 2vw, 44px);
-    padding-bottom: clamp(40px, 4vw, 100px);
+    align-items: stretch;
+    padding-top: clamp(16px, 2.5vh, 36px);
+    padding-bottom: 0;
+  }
+  .hero > div:first-child {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: clamp(20px, 3.5vh, 56px);
   }
   .hero .mono {
     max-width: none;
   }
   .hero h1 {
-    font-size: clamp(40px, 5.2vw, 120px);
-    line-height: 1;
-    margin: 16px 0 24px;
+    font-size: clamp(36px, min(6vw, 11vh), 150px);
+    line-height: 1.02;
+    margin-block: auto;
+    padding-block: clamp(12px, 2vh, 32px);
   }
   .hero p:not(.mono) {
     max-width: 60ch;
+    font-size: clamp(16px, min(1.35vw, 2.3vh), 32px);
   }
   .hero .cta {
     margin-top: 24px;
   }
+  .hero .btn {
+    font-size: clamp(16px, min(1.3vw, 2.2vh), 30px);
+  }
   .arch {
-    height: min(80vh, 1100px);
     width: auto;
-    aspect-ratio: 3 / 4;
+    align-self: end;
     justify-self: end;
+    height: min(calc(100vh - var(--nav-h) - var(--stats-h) - 3vh), 1100px);
   }
-}
-/* ---------- Dashboard + stats fit on one screen ---------- */
-@media (min-width: 861px) {
-  :root {
-    --nav-h: 64px;
-    --stats-h: 15vh;
-  }
-  .hero {
-    padding-top: clamp(16px, 2vh, 36px);
-    padding-bottom: clamp(16px, 2.5vh, 40px);
-  }
-  .hero h1 {
-    font-size: clamp(36px, min(5.2vw, 9.5vh), 120px);
-  }
-  .arch {
-    height: min(calc(100vh - var(--nav-h) - var(--stats-h) - 5vh), 1100px);
-  }
+
   .stats div {
     padding-block: clamp(10px, 1.6vh, 28px);
   }

@@ -18,7 +18,7 @@
   </head>
   <body>
     <nav>
-      <a class="brand mono" href="#top">K. DC. Buendia</a>
+      <a class="brand mono" href="#top">Karylle DC. Buendia</a>
       <div class="mono">
         <a href="#playbook">Rollout</a><a href="#toolbox">Toolbox</a
         ><a href="#field">Field</a><a href="#about">About</a
@@ -42,12 +42,30 @@
           configuring, training, supporting and getting it signed off.
         </p>
         <div class="cta">
-          <a class="btn btn--fill" href="mailto:kawiltg02@gmail.com">Email me</a
-          ><a
-            class="btn"
-            href="assets/resume.pdf"
-            target="_blank"
-            rel="noopener"
+          <div class="mail">
+            <button
+              class="btn btn--fill"
+              id="mail-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="mail-menu"
+            >
+              Email me
+            </button>
+            <div class="mail__menu" id="mail-menu" hidden>
+              <a
+                href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kawiltg02@gmail.com&amp;su=Hello%20Karylle"
+                target="_blank"
+                rel="noopener"
+                >Open in Gmail</a
+              >
+              <a href="mailto:kawiltg02@gmail.com?subject=Hello%20Karylle"
+                >Open my mail app</a
+              >
+              <button type="button" id="mail-copy">Copy address</button>
+            </div>
+          </div>
+          <a class="btn" href="assets/resume.pdf" target="_blank" rel="noopener"
             >View resume</a
           >
         </div>
@@ -64,6 +82,7 @@
       </div>
     </section>
 
+    <!-- Key numbers -->
     <div class="stats reveal">
       <div>
         <b>75-80%</b
@@ -77,6 +96,7 @@
       </div>
     </div>
 
+    <!-- Case study: rollout stages (built in js/main.js) -->
     <section class="play" id="playbook">
       <p class="mono">Case study · NKTI hospital system</p>
       <h2 class="reveal">How a rollout <em>actually</em> gets done.</h2>
@@ -89,6 +109,7 @@
       <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
     </section>
 
+    <!-- Toolbox -->
     <section id="toolbox">
       <p class="mono">Toolbox</p>
       <h2 class="reveal">Three things I do <em>well.</em></h2>
@@ -125,12 +146,14 @@
       </div>
     </section>
 
+    <!-- Skills (built in js/main.js) -->
     <section class="band" id="skills">
       <p class="mono">Skills &amp; tools</p>
       <h2 class="reveal">Tools I <em>reach for.</em></h2>
       <ul class="pills" id="pills"></ul>
     </section>
 
+    <!-- Field notes: featured photos + full gallery -->
     <section class="field" id="field">
       <p class="mono">Field notes</p>
       <h2 class="reveal">Proof it happened <em>in person.</em></h2>
@@ -149,6 +172,7 @@
       <p id="lb-cap"></p>
     </dialog>
 
+    <!-- Education and certifications list -->
     <section id="about">
       <div class="edu">
         <div class="reveal">
@@ -167,7 +191,7 @@
         </div>
         <div class="reveal">
           <p class="mono">Certifications · 2026</p>
-          <h3 style="margin: 14px 0">Cisco Networking Academy</h3>
+          <h3>Cisco Networking Academy</h3>
           <ul>
             <li>Networking Basics (with DICT)</li>
             <li>Networking Devices and Initial Configuration (with DICT)</li>
@@ -182,6 +206,7 @@
       </div>
     </section>
 
+    <!-- Certifications carousel (built in js/main.js) -->
     <section class="certs" id="certs">
       <p class="mono">Certifications · 2026</p>
       <h2 class="reveal">The paper <em>trail.</em></h2>
@@ -210,6 +235,7 @@
       <p id="cd-cap"></p>
     </dialog>
 
+    <!-- Contact -->
     <section class="contact" id="contact">
       <p class="mono">Let’s talk</p>
       <a class="big" href="mailto:kawiltg02@gmail.com">kawiltg02@gmail.com</a>
