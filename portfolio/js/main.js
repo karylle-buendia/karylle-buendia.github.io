@@ -72,11 +72,6 @@ const PHOTOS = [
     caption: "Working inside the data center rack",
   },
   {
-    file: "photo-06.jpg",
-    cat: "Data Center",
-    caption: "Checking cabling and connections in the data center",
-  },
-  {
     file: "photo-07.jpg",
     cat: "Data Center",
     caption: "Storage installation in the data center",
@@ -96,17 +91,7 @@ const PHOTOS = [
     cat: "Trainings",
     caption: "Presenting the system to clinical staff",
   },
-  {
-    file: "photo-11.jpg",
-    cat: "On-site",
-    caption: "Checking the hospital system modules",
-  },
   { file: "photo-12.jpg", cat: "Trainings", caption: "Orientation session" },
-  {
-    file: "photo-13.jpg",
-    cat: "Trainings",
-    caption: "Orientation and training session",
-  },
   {
     file: "photo-14.jpg",
     cat: "Meetings",
@@ -121,11 +106,6 @@ const PHOTOS = [
     file: "photo-16.jpg",
     cat: "On-site",
     caption: "On-site support at the laboratory counter",
-  },
-  {
-    file: "photo-17.jpg",
-    cat: "On-site",
-    caption: "On-site support with laboratory staff",
   },
   {
     file: "photo-18.jpg",
@@ -223,7 +203,6 @@ const PHOTOS = [
     cat: "Trainings",
     caption: "Hospital system training for new users",
   },
-  { file: "photo-38.jpg", cat: "On-site", caption: "With the laboratory team" },
   {
     file: "photo-39.jpg",
     cat: "On-site",

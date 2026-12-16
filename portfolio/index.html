@@ -3,415 +3,159 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Karylle DC Buendia | Technical Support Portfolio</title>
+    <title>Karylle DC Buendia | Rolling out hospital systems</title>
     <meta
       name="description"
-      content="Portfolio of Karylle DC Buendia, technical support and software engineer."
+      content="Karylle DC Buendia: technical support and software engineer who gets hospital systems from installed to actually used."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Mrs+Saint+Delafield&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <main class="page">
-      <!-- TABS -->
-      <nav class="tabs" data-active="home" aria-label="Main sections">
-        <button
-          class="tab"
-          id="tab-home"
-          data-tab="home"
-          role="tab"
-          aria-selected="true"
-        >
-          Home
-        </button>
-        <button
-          class="tab"
-          id="tab-experience"
-          data-tab="experience"
-          role="tab"
-          aria-selected="false"
-        >
-          Experience
-        </button>
-        <button
-          class="tab"
-          id="tab-library"
-          data-tab="library"
-          role="tab"
-          aria-selected="false"
-        >
-          Library
-        </button>
-      </nav>
+    <nav>
+      <a class="brand mono" href="#top">K. D. Buendia</a>
+      <div class="mono">
+        <a href="#playbook">Rollout</a><a href="#toolbox">Toolbox</a
+        ><a href="#field">Field</a><a href="#about">About</a
+        ><a href="#contact">Contact</a>
+      </div>
+    </nav>
 
-      <!-- PANEL: HOME -->
-      <section
-        class="card panel hero is-active"
-        id="panel-home"
-        role="tabpanel"
-        aria-labelledby="tab-home"
-      >
-        <h1 class="script script--teal hero__role">Technical Support</h1>
-
-        <div class="hero__actions">
-          <a class="btn btn--solid" href="mailto:kawiltg02@gmail.com"
-            >Send Email</a
-          >
-          <a
-            class="btn btn--outline"
+    <section class="hero" id="top">
+      <div>
+        <p class="mono">
+          Technical Support · Software Engineer II · Cainta, Rizal
+        </p>
+        <h1>
+          I get hospital systems from <em>installed</em> to
+          <em>actually used.</em>
+        </h1>
+        <p>
+          From February 2025 to September 2026 I supported hospital and
+          government clients at MITSI, most recently rolling out a hospital
+          information system at the National Kidney and Transplant Institute:
+          configuring, training, supporting and getting it signed off.
+        </p>
+        <div class="cta">
+          <a class="btn btn--fill" href="mailto:kawiltg02@gmail.com">Email me</a
+          ><a
+            class="btn"
             href="assets/resume.pdf"
             target="_blank"
             rel="noopener"
-            >View Resume</a
+            >View resume</a
           >
         </div>
-        <p class="hero__blurb">
-          I support hospital and government systems, from training users to
-          getting systems signed off.
-        </p>
+      </div>
+      <div class="arch">
+        <img
+          src="assets/images/profile.png"
+          alt="Karylle DC Buendia in her graduation cap and gown"
+          onerror="
+            this.onerror = null;
+            this.src = 'assets/images/placeholder.svg';
+          "
+        />
+      </div>
+    </section>
 
-        <p class="hero__hello">Hello, I’m</p>
-        <p class="hero__name"><span>Karylle</span> DC Buendia</p>
+    <div class="stats reveal">
+      <div>
+        <b>75-80%</b
+        ><span>of 60-65 departments signed off (full or conditional)</span>
+      </div>
+      <div><b>17</b><span>laboratory sections trained</span></div>
+      <div><b>~13</b><span>wards trained, 2-3 nurses each</span></div>
+      <div>
+        <b>15-20</b
+        ><span>support tickets a week, 75-80% closed within a week</span>
+      </div>
+    </div>
 
-        <div class="portrait">
-          <img
-            src="assets/images/profile.png"
-            alt="Karylle DC Buendia in her graduation cap and gown"
-          />
-        </div>
-      </section>
+    <section class="play" id="playbook">
+      <p class="mono">Case study · NKTI hospital system</p>
+      <h2 class="reveal">How a rollout <em>actually</em> gets done.</h2>
+      <div
+        class="steps"
+        role="tablist"
+        aria-label="Rollout stages"
+        id="steps"
+      ></div>
+      <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+    </section>
 
-      <!-- PANEL: EXPERIENCE (next section) -->
-      <section
-        class="card panel exp"
-        id="panel-experience"
-        role="tabpanel"
-        aria-labelledby="tab-experience"
-        hidden
-      >
-        <header class="exp__head">
-          <h2 class="script script--yellow exp__title">
-            Software Engineer II (Technical Support)
-          </h2>
-          <div class="exp__company">
-            <p>Massive Integrated Tech Solutions Inc. (MITSI)</p>
-            <p><strong>February 2025 - September 2026</strong></p>
-          </div>
-        </header>
-        <p class="exp__strip">
-          Advanced from 500-hour intern to Technical Support Trainee (3 months)
-          to Software Engineer, regularizing after 5 months of a 6-month
-          probation.
-        </p>
-
-        <div class="exp__body">
-          <div class="folders">
-            <div class="folder">
-              <button class="folder__btn" type="button">
-                <h3>Hospital System Sign-off</h3>
-                <span>Led department sign-off for NKTI’s hospital system.</span>
-              </button>
-              <ul class="folder__detail" hidden>
-                <li>
-                  Led Terms of Reference (TOR) sign-off for clinical and
-                  ancillary departments
-                </li>
-                <li>
-                  Secured full or conditional sign-off from roughly 75-80% of
-                  60-65 departments
-                </li>
-                <li>
-                  Acted as MITSI representative and direct link between NKTI end
-                  users and SRIT, the system developer
-                </li>
-                <li>
-                  Relayed feedback immediately and reported department status
-                </li>
-                <li>
-                  Took part in the validation protocol, where each laboratory
-                  section tested the system
-                </li>
-                <li>
-                  Wrote user guides, system documentation and simulation
-                  reports; prepared slides and demonstrations
-                </li>
-              </ul>
-            </div>
-
-            <div class="folder">
-              <button class="folder__btn" type="button">
-                <h3>Training & User Support</h3>
-                <span
-                  >Trained heads and staff across labs, wards and
-                  departments.</span
-                >
-              </button>
-              <ul class="folder__detail" hidden>
-                <li>
-                  Trained heads and 1-2 staff across 17 laboratory sections
-                </li>
-                <li>
-                  Trained about 5-7 Operating Room staff and 2-3 nurses per ward
-                  across roughly 13 wards
-                </li>
-                <li>Trained users in 3-5 other departments</li>
-                <li>
-                  Configured access, logins, user accounts and department master
-                  data
-                </li>
-                <li>Escalated developer-only changes to SRIT</li>
-                <li>Reset HRIS passwords and resolved login issues</li>
-                <li>
-                  Resolved 75-80% of 15-20 weekly Asana tickets within a week
-                </li>
-              </ul>
-            </div>
-
-            <div class="folder">
-              <button class="folder__btn" type="button">
-                <h3>Testing & Data Migration</h3>
-                <span
-                  >API testing and monitoring data moves between systems.</span
-                >
-              </button>
-              <ul class="folder__detail" hidden>
-                <li>
-                  Tested in-house API integrations with Postman, JSON and MySQL
-                </li>
-                <li>
-                  Troubleshot failed data retrieval (GET) and missing data
-                </li>
-                <li>
-                  Monitored automated data migration to the web system via
-                  AnyDesk from home
-                </li>
-                <li>Checked other NKTI units via Remote Desktop</li>
-              </ul>
-            </div>
-
-            <div class="folder">
-              <button class="folder__btn" type="button">
-                <h3>Networking & Infrastructure</h3>
-                <span
-                  >Data center, switches, cabling and home network setups.</span
-                >
-              </button>
-              <ul class="folder__detail" hidden>
-                <li>
-                  Assisted Huawei storage installation and knowledge transfer at
-                  NKTI
-                </li>
-                <li>Documented intern-checked Aruba switches by location</li>
-                <li>
-                  Made patch cords for Department of Agriculture servers and
-                  taught OJTs to make them
-                </li>
-                <li>
-                  Set up 2 TP-Link Wi-Fi mesh units with security settings and a
-                  guest network
-                </li>
-                <li>
-                  Restored a wired PC’s internet using ping, ipconfig, DNS flush
-                  and IP renewal, then traced it to a router port
-                </li>
-              </ul>
-            </div>
-
-            <div class="folder">
-              <button class="folder__btn" type="button">
-                <h3>Servers, CCTV & Hardware</h3>
-                <span>Server patching, CCTV issues and printer setup.</span>
-              </button>
-              <ul class="folder__detail" hidden>
-                <li>Patched and supported Department of Agriculture servers</li>
-                <li>
-                  Traced a CCTV display issue to hardware and escalated it to a
-                  senior technician
-                </li>
-                <li>
-                  Set up 2-3 lab barcode printers (HPRT XT100, Zebra): software,
-                  label alignment and print clarity
-                </li>
-                <li>
-                  Provided hardware and software support for NKTI’s Hospital
-                  Information Management, HRIS, Queuing and PhilHealth eClaims
-                  systems
-                </li>
-              </ul>
-            </div>
-
-            <div class="folder">
-              <button class="folder__btn" type="button">
-                <h3>Intern Management</h3>
-                <span
-                  >Ran orientation, training and monitoring for intern
-                  batches.</span
-                >
-              </button>
-              <ul class="folder__detail" hidden>
-                <li>
-                  Managed 5-7 intern batches of 10 to about 50 trainees each,
-                  from 5-7 schools
-                </li>
-                <li>Handled orientation and documents</li>
-                <li>Handled training, task assignment and monitoring</li>
-              </ul>
-            </div>
-          </div>
-
-          <ul class="stats">
-            <li>
-              <strong>75-80%</strong
-              ><span
-                >of 60-65 departments signed off (full or conditional)</span
-              >
-            </li>
-            <li>
-              <strong>75-80%</strong
-              ><span>of 15-20 weekly Asana tickets resolved within a week</span>
-            </li>
-            <li>
-              <strong>17</strong
-              ><span>laboratory sections trained, plus about 13 wards</span>
-            </li>
-            <li>
-              <strong>5-7</strong
-              ><span>intern batches managed, 10 to about 50 trainees each</span>
-            </li>
+    <section id="toolbox">
+      <p class="mono">Toolbox</p>
+      <h2 class="reveal">Three things I do <em>well.</em></h2>
+      <div class="tool">
+        <div class="card reveal">
+          <p class="mono">People</p>
+          <h3>Train and document</h3>
+          <ul>
+            <li>User training for heads, nurses and OR staff</li>
+            <li>User guides, system documentation, simulation reports</li>
+            <li>Orientation and monitoring of 5-7 intern batches</li>
           </ul>
         </div>
-
-        <dialog
-          class="folder-dialog"
-          id="folder-dialog"
-          aria-labelledby="folder-dialog-title"
-        >
-          <button class="folder-dialog__close" type="button" aria-label="Close">
-            &times;
-          </button>
-          <h3 class="script script--yellow" id="folder-dialog-title"></h3>
-          <ul id="folder-dialog-list"></ul>
-        </dialog>
-      </section>
-
-      <!-- PANEL: LIBRARY (later section) -->
-      <section
-        class="card panel lib"
-        id="panel-library"
-        role="tabpanel"
-        aria-labelledby="tab-library"
-        hidden
-      >
-        <div
-          class="lib__filters"
-          id="lib-filters"
-          role="group"
-          aria-label="Filter photos"
-        ></div>
-        <div class="lib__stage">
-          <button
-            class="lib__arrow"
-            id="lib-prev"
-            type="button"
-            aria-label="Previous photo"
-          >
-            &lt;
-          </button>
-          <div class="lib__track" id="lib-track"></div>
-          <button
-            class="lib__arrow"
-            id="lib-next"
-            type="button"
-            aria-label="Next photo"
-          >
-            &gt;
-          </button>
-        </div>
-        <p class="lib__caption" id="lib-caption" aria-live="polite"></p>
-
-        <dialog class="lightbox" id="lightbox">
-          <button class="lightbox__close" type="button" aria-label="Close">
-            &times;
-          </button>
-          <img id="lightbox-img" alt="" />
-          <p id="lightbox-caption"></p>
-        </dialog>
-      </section>
-
-      <!-- SHARED SECTIONS (shown under every tab) -->
-      <section class="skills" aria-labelledby="skills-title">
-        <h2 class="script script--teal section-title" id="skills-title">
-          Skills
-        </h2>
-        <ul class="skills__list" id="skills-list"></ul>
-      </section>
-
-      <div class="about-grid">
-        <section class="card about" aria-labelledby="about-title">
-          <h2 class="script script--teal card__title" id="about-title">
-            Get To Know Me
-          </h2>
-          <p>
-            Cum laude IT graduate with technical and software support experience
-            for hospital and government clients. I train users, write
-            documentation, and help departments get new systems signed off. I’m
-            also growing my skills in networking and web development.
-          </p>
-          <ul class="contact">
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"
-                />
-              </svg>
-              <a href="mailto:kawiltg02@gmail.com">kawiltg02@gmail.com</a>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"
-                />
-              </svg>
-              <span>Cainta, Rizal</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
-                />
-              </svg>
-              <a href="tel:+639928766045">0992 876 6045</a>
-            </li>
+        <div class="card reveal">
+          <p class="mono">Systems</p>
+          <h3>Test and troubleshoot</h3>
+          <ul>
+            <li>API testing with Postman, JSON and MySQL</li>
+            <li>Remote support: AnyDesk, Remote Desktop</li>
+            <li>Asana ticketing, SAP S/4HANA, Microsoft 365</li>
           </ul>
-        </section>
+        </div>
+        <div class="card reveal">
+          <p class="mono">Infrastructure</p>
+          <h3>Cables to servers</h3>
+          <ul>
+            <li>Huawei storage install, Aruba switch documentation</li>
+            <li>
+              Server patching and a CCTV hardware fault traced and escalated
+            </li>
+            <li>Cisco IOS, Packet Tracer, Wireshark, VLANs, subnetting</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-        <section class="card education" aria-labelledby="edu-title">
-          <h2 class="script script--teal card__title" id="edu-title">
-            My Education
-          </h2>
-          <div class="education__row">
-            <svg class="education__icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z"
-              />
-            </svg>
-            <div>
-              <h3>Bachelor of Science Major in Information Technology</h3>
-              <p class="education__school">
-                Technological Institute of the Philippines (Quezon City)
-              </p>
-              <p class="education__meta">
-                <span class="badge">Cum Laude</span>
-                <strong>2021 - 2025</strong>
-              </p>
-            </div>
-          </div>
-          <ul class="education__list">
+    <section class="band" id="skills">
+      <p class="mono">Skills &amp; tools</p>
+      <h2 class="reveal">Tools I <em>reach for.</em></h2>
+      <ul class="pills" id="pills"></ul>
+    </section>
+
+    <section class="field" id="field">
+      <p class="mono">Field notes</p>
+      <h2 class="reveal">Proof it happened <em>in person.</em></h2>
+      <div class="photos reveal" id="photos"></div>
+      <button class="btn" id="see-all" type="button">See all photos</button>
+    </section>
+    <dialog class="gallery" id="gallery" aria-label="All field photos">
+      <div class="gbar">
+        <div class="chips" id="g-chips"></div>
+        <button class="chip" id="g-close" type="button">Close</button>
+      </div>
+      <div class="ggrid" id="g-grid"></div>
+    </dialog>
+    <dialog id="lb">
+      <img id="lb-img" alt="" />
+      <p id="lb-cap"></p>
+    </dialog>
+
+    <section id="about">
+      <div class="edu">
+        <div class="reveal">
+          <p class="mono">Education</p>
+          <h2>BS Information Technology, <em>cum laude.</em></h2>
+          <p>Technological Institute of the Philippines, 2021-2025.</p>
+          <ul>
             <li>
               Dean’s Lister for 4 consecutive years; one-time VPAA’s Lister
             </li>
@@ -420,61 +164,73 @@
               4th year)
             </li>
           </ul>
-        </section>
-      </div>
-
-      <section class="certs" aria-labelledby="certs-title">
-        <h2 class="script script--yellow section-title" id="certs-title">
-          Certifications
-        </h2>
-        <div class="certs__stage">
-          <button
-            class="certs__arrow"
-            id="certs-prev"
-            type="button"
-            aria-label="Previous certificates"
-          >
-            &lt;
-          </button>
-          <ul class="certs__track" id="certs-track"></ul>
-          <button
-            class="certs__arrow"
-            id="certs-next"
-            type="button"
-            aria-label="Next certificates"
-          >
-            &gt;
-          </button>
         </div>
-      </section>
+        <div class="reveal">
+          <p class="mono">Certifications · 2026</p>
+          <h3 style="margin: 14px 0">Cisco Networking Academy</h3>
+          <ul>
+            <li>Networking Basics (with DICT)</li>
+            <li>Networking Devices and Initial Configuration (with DICT)</li>
+            <li>Network Addressing and Basic Troubleshooting (with DICT)</li>
+            <li>Network Support and Security (with DICT)</li>
+            <li>
+              AI Fundamentals: Foundation, and Language and Vision (with IBM)
+            </li>
+            <li>Digital Safety and Security Awareness</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-      <dialog class="lightbox" id="cert-dialog">
-        <button class="lightbox__close" type="button" aria-label="Close">
-          &times;
+    <section class="certs" id="certs">
+      <p class="mono">Certifications · 2026</p>
+      <h2 class="reveal">The paper <em>trail.</em></h2>
+      <div class="cstage">
+        <button
+          class="arrow"
+          id="c-prev"
+          type="button"
+          aria-label="Previous certificates"
+        >
+          &#9664;
         </button>
-        <img id="cert-dialog-img" alt="" />
-        <p id="cert-dialog-title"></p>
-      </dialog>
-    </main>
+        <ul class="ctrack" id="c-track"></ul>
+        <button
+          class="arrow"
+          id="c-next"
+          type="button"
+          aria-label="Next certificates"
+        >
+          &#9654;
+        </button>
+      </div>
+    </section>
+    <dialog id="cd">
+      <img id="cd-img" alt="" />
+      <p id="cd-cap"></p>
+    </dialog>
 
-    <footer class="footer">
-      <p>&copy; 2026 Karylle DC Buendia</p>
-      <p class="footer__links">
-        <a href="mailto:kawiltg02@gmail.com">Email</a>
+    <section class="contact" id="contact">
+      <p class="mono">Let’s talk</p>
+      <a class="big" href="mailto:kawiltg02@gmail.com">kawiltg02@gmail.com</a>
+      <div class="links mono">
         <a
           href="https://www.linkedin.com/in/buendia-karylle-2049b936a"
           target="_blank"
           rel="noopener"
           >LinkedIn</a
-        >
-        <a
+        ><a
           href="https://github.com/karylle-buendia"
           target="_blank"
           rel="noopener"
           >GitHub</a
-        >
-      </p>
+        ><span>Cainta, Rizal</span>
+      </div>
+    </section>
+    <footer class="mono">
+      <span>© 2026 Karylle DC Buendia</span><a href="#top">Back to top</a>
     </footer>
+
     <script src="js/main.js"></script>
   </body>
 </html>
