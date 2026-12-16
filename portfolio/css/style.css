@@ -593,3 +593,61 @@ footer {
     flex-basis: 80%;
   }
 }
+
+/* ---------- Dashboard (hero) fit-to-screen ---------- */
+@media (min-width: 861px) {
+  .hero {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    padding-top: clamp(20px, 2vw, 44px);
+    padding-bottom: clamp(40px, 4vw, 100px);
+  }
+  .hero .mono {
+    max-width: none;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 5.2vw, 120px);
+    line-height: 1;
+    margin: 16px 0 24px;
+  }
+  .hero p:not(.mono) {
+    max-width: 60ch;
+  }
+  .hero .cta {
+    margin-top: 24px;
+  }
+  .arch {
+    height: min(80vh, 1100px);
+    width: auto;
+    aspect-ratio: 3 / 4;
+    justify-self: end;
+  }
+}
+/* ---------- Dashboard + stats fit on one screen ---------- */
+@media (min-width: 861px) {
+  :root {
+    --nav-h: 64px;
+    --stats-h: 15vh;
+  }
+  .hero {
+    padding-top: clamp(16px, 2vh, 36px);
+    padding-bottom: clamp(16px, 2.5vh, 40px);
+  }
+  .hero h1 {
+    font-size: clamp(36px, min(5.2vw, 9.5vh), 120px);
+  }
+  .arch {
+    height: min(calc(100vh - var(--nav-h) - var(--stats-h) - 5vh), 1100px);
+  }
+  .stats div {
+    padding-block: clamp(10px, 1.6vh, 28px);
+  }
+  .stats b {
+    font-size: clamp(32px, 6vh, 84px);
+  }
+  .stats span {
+    display: block;
+    font-size: clamp(12px, 1.6vh, 19px);
+    line-height: 1.35;
+  }
+}
