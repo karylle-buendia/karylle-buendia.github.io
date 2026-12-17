@@ -92,31 +92,76 @@ STAGES.forEach((stage, index) => {
 showStage(0);
 
 /* ---------- 3. Skills ---------- */
+// Logos come from the Simple Icons CDN (cdn.simpleicons.org/<name>/<hex colour>).
+// If a logo can't load, a small letter badge is shown instead.
+const simpleIcon = (name, color) =>
+  `https://cdn.simpleicons.org/${name}/${color}`;
+const svgIcon = (shapes) =>
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FFBD59" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${shapes}</svg>`,
+  );
+const NETWORK_ICON = svgIcon(
+  '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5l-5.5 5.5M12 11.5l5.5 5.5"/>',
+);
+const REMOTE_ICON = svgIcon(
+  '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+);
+
 const SKILLS = [
-  "Cisco Packet Tracer",
-  "Wireshark",
-  "Cisco IOS",
-  "TCP/IP & VLANs",
-  "Postman",
-  "JSON",
-  "MySQL",
-  "Asana",
-  "AnyDesk",
-  "Remote Desktop",
-  "SAP S/4HANA",
-  "Microsoft 365",
-  "Google Workspace",
-  "HTML5 & CSS3",
-  "Windows 10/11",
+  { name: "Cisco Packet Tracer", logo: simpleIcon("cisco", "1BA0D7") },
+  {
+    name: "Wireshark",
+    note: "Basics",
+    logo: simpleIcon("wireshark", "3E9FD0"),
+  },
+  { name: "Cisco IOS", logo: simpleIcon("cisco", "1BA0D7") },
+  { name: "TCP/IP & VLANs", logo: NETWORK_ICON },
+  { name: "Postman", logo: simpleIcon("postman", "FF6C37") },
+  { name: "JSON", logo: simpleIcon("json", "E9E2D2") },
+  { name: "MySQL", logo: simpleIcon("mysql", "5E9BCB") },
+  { name: "Asana", logo: simpleIcon("asana", "F06A6A") },
+  { name: "AnyDesk", logo: simpleIcon("anydesk", "EF443B") },
+  { name: "Remote Desktop", logo: REMOTE_ICON },
+  { name: "SAP S/4HANA", logo: simpleIcon("sap", "0FAAFF") },
+  { name: "Microsoft 365", logo: simpleIcon("microsoftoffice", "EB3C00") },
+  { name: "Google Workspace", logo: simpleIcon("googleworkspace", "4285F4") },
+  { name: "HTML5 & CSS3", logo: simpleIcon("html5", "E34F26") },
+  { name: "Windows 10/11", logo: simpleIcon("windows11", "00A4EF") },
 ];
 
-$("pills").replaceChildren(
-  ...SKILLS.map((skill) => {
-    const item = document.createElement("li");
-    item.textContent = skill;
-    return item;
-  }),
-);
+function createSkillTile(skill) {
+  const logo = new Image();
+  logo.className = "skill__logo";
+  logo.alt = "";
+  logo.src = skill.logo;
+  logo.onerror = () => {
+    const badge = document.createElement("span");
+    badge.className = "skill__badge";
+    badge.textContent = skill.name
+      .split(" ")
+      .map((word) => word[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
+    logo.replaceWith(badge);
+  };
+
+  const text = document.createElement("span");
+  text.className = "skill__text";
+  text.append(skill.name);
+  if (skill.note) {
+    const note = document.createElement("small");
+    note.textContent = skill.note;
+    text.append(note);
+  }
+
+  const tile = document.createElement("li");
+  tile.append(logo, text);
+  return tile;
+}
+
+$("pills").replaceChildren(...SKILLS.map(createSkillTile));
 
 /* ---------- 4. Field notes (photo mosaic, full gallery, lightbox) ---------- */
 // Files live in assets/images/library/photo-<id>.jpg
@@ -345,30 +390,40 @@ lightbox.addEventListener("click", () => lightbox.close());
 /* ---------- 5. Certifications ---------- */
 // Images live in assets/images/certificates/cert-01.jpg, cert-02.jpg, ...
 const CERTS = [
-  { title: "Networking Basics", issuer: "Cisco NetAcad and DICT, 2026" },
+  {
+    title: "Networking Basics",
+    issuer: "Cisco NetAcad and DICT",
+    date: "17 Nov 2026",
+  },
   {
     title: "Networking Devices and Initial Configuration",
-    issuer: "Cisco NetAcad and DICT, 2026",
+    issuer: "Cisco NetAcad and DICT",
+    date: "22 Nov 2026",
   },
   {
     title: "Network Addressing and Basic Troubleshooting",
-    issuer: "Cisco NetAcad and DICT, 2026",
+    issuer: "Cisco NetAcad and DICT",
+    date: "25 Nov 2026",
   },
   {
     title: "Network Support and Security",
-    issuer: "Cisco NetAcad and DICT, 2026",
+    issuer: "Cisco NetAcad and DICT",
+    date: "30 Nov 2026",
   },
   {
-    title: "AI Fundamentals: Foundation for Understanding AI",
-    issuer: "Cisco NetAcad and IBM, 2026",
+    title: "AI Fundamentals: Foundations for Understanding AI",
+    issuer: "Cisco NetAcad, DICT and IBM",
+    date: "10 Nov 2026",
   },
   {
     title: "AI Fundamentals: Language and Vision in AI",
-    issuer: "Cisco NetAcad and IBM, 2026",
+    issuer: "Cisco NetAcad, DICT and IBM",
+    date: "23 Nov 2026",
   },
   {
     title: "Digital Safety and Security Awareness",
-    issuer: "Cisco NetAcad, 2026",
+    issuer: "Cisco NetAcad and DICT",
+    date: "10 Nov 2026",
   },
 ];
 
@@ -384,7 +439,7 @@ CERTS.forEach((cert, index) => {
 
   const label = document.createElement("span");
   const issuer = document.createElement("small");
-  issuer.textContent = cert.issuer;
+  issuer.textContent = `${cert.issuer} · ${cert.date}`;
   label.append(cert.title, issuer);
 
   const button = document.createElement("button");
@@ -394,7 +449,7 @@ CERTS.forEach((cert, index) => {
   button.addEventListener("click", () => {
     $("cd-img").src = image.src;
     $("cd-img").alt = image.alt;
-    $("cd-cap").textContent = `${cert.title} (${cert.issuer})`;
+    $("cd-cap").textContent = `${cert.title} (${cert.issuer}, ${cert.date})`;
     certDialog.showModal();
   });
 

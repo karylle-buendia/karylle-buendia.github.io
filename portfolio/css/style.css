@@ -166,17 +166,15 @@ nav .brand {
   color: var(--mute);
 }
 
-/* ===== Dark sections (case study, skills, field notes, certifications) ===== */
+/* ===== Dark sections (case study, field notes, certifications) ===== */
 .play,
 .field,
-.band,
 .certs {
   background: var(--ink);
   color: var(--paper);
 }
 .play h2 em,
 .field h2 em,
-.band h2 em,
 .certs h2 em {
   background: none;
   color: var(--accent);
@@ -323,18 +321,83 @@ dialog p {
 /* ===== Education ===== */
 .edu {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.15fr 1fr;
   gap: clamp(24px, 5vw, 120px);
+  align-items: center;
+  margin-top: clamp(16px, 2vw, 36px);
 }
-.edu ul {
-  padding-left: 1.1em;
+.edu__main {
+  position: relative;
 }
-.edu li {
-  margin-bottom: 8px;
+.edu__school {
+  margin: clamp(12px, 1.4vw, 24px) 0 0;
+  font-weight: 600;
 }
-.edu h3 {
-  margin: 14px 0;
+.edu__years {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15em;
+  margin: clamp(8px, 1vw, 20px) 0 0;
+  font: 700 clamp(56px, 7.2vw, 160px) / 1 var(--serif);
+  letter-spacing: -0.03em;
 }
+.edu__years .outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+.edu__years .to {
+  color: var(--accent);
+  -webkit-text-stroke: 2px var(--ink);
+  font-size: 0.7em;
+}
+.seal {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: clamp(90px, 8vw, 170px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow:
+    inset 0 0 0 6px var(--accent),
+    inset 0 0 0 8px var(--ink);
+  border: 2px solid var(--ink);
+  font: italic 700 clamp(15px, 1.5vw, 32px) / 1.05 var(--serif);
+  text-align: center;
+  transform: rotate(-10deg);
+}
+.honors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(12px, 1.2vw, 22px);
+}
+.honors li {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 1.8vw, 36px);
+  padding: clamp(16px, 1.6vw, 34px) clamp(20px, 2vw, 44px);
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 18px;
+}
+.honors b {
+  flex: none;
+  min-width: 2.4ch;
+  font: 700 clamp(36px, 4vw, 96px) / 1 var(--serif);
+  color: var(--accent);
+}
+@media (max-width: 860px) {
+  .seal {
+    position: static;
+    margin-top: 20px;
+  }
+}
+
 /* ===== Contact and footer ===== */
 .contact {
   background: var(--accent);
@@ -364,12 +427,13 @@ footer {
   gap: 8px;
 }
 
-/* ===== Skills pills ===== */
-.band {
-  padding-block: clamp(44px, 5.5vw, 120px);
+/* ===== Skills (light section, dark display tiles with logos) ===== */
+#toolbox {
+  padding-bottom: clamp(24px, 3vw, 60px);
 }
-.band + .field {
-  border-top: 1px solid rgba(233, 226, 210, 0.2);
+.band {
+  padding-top: clamp(24px, 3vw, 60px);
+  padding-bottom: clamp(44px, 5.5vw, 120px);
 }
 .pills {
   list-style: none;
@@ -377,20 +441,55 @@ footer {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(10px, 1vw, 18px);
+  justify-content: center;
+  gap: clamp(12px, 1.2vw, 22px);
 }
 .pills li {
-  padding: 0.55em 1.2em;
-  border: 2px solid var(--paper);
-  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.75em 1.4em 0.75em 1.1em;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 18px;
   font-weight: 600;
-  transition: 0.2s;
-  cursor: default;
+  line-height: 1.2;
+  transition: transform 0.2s ease;
 }
 .pills li:hover {
+  transform: scale(1.06);
+}
+.skill__logo {
+  width: 1.9em;
+  height: 1.9em;
+  object-fit: contain;
+  flex: none;
+}
+.skill__badge {
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  height: 1.9em;
+  flex: none;
+  border-radius: 50%;
   background: var(--accent);
-  border-color: var(--accent);
   color: var(--ink);
+  font: 700 0.8em var(--sans);
+}
+.skill__text small {
+  display: block;
+  margin-top: 0.15em;
+  font-weight: 400;
+  font-size: 0.75em;
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pills li {
+    transition: none;
+  }
+  .pills li:hover {
+    transform: none;
+  }
 }
 
 /* ===== See-all button and photo gallery ===== */
@@ -525,7 +624,7 @@ footer {
 }
 .cert img {
   width: 100%;
-  aspect-ratio: 4/3;
+  aspect-ratio: 93 / 63;
   object-fit: contain;
   border: 2px solid var(--paper);
   border-radius: 8px;
@@ -705,4 +804,11 @@ footer {
     font-size: clamp(12px, 1.6vh, 19px);
     line-height: 1.35;
   }
+}
+
+/* ===== Certifications intro line ===== */
+.certs__lead {
+  max-width: 62ch;
+  margin: clamp(12px, 1.2vw, 22px) 0 0;
+  opacity: 0.75;
 }
