@@ -166,31 +166,36 @@ $("pills").replaceChildren(...SKILLS.map(createSkillTile));
 /* ---------- 4. Field notes (photo mosaic, full gallery, lightbox) ---------- */
 // Files live in assets/images/library/photo-<id>.jpg
 const PHOTOS = [
-  { id: "01", cat: "Meetings", caption: "Project meeting with the NKTI team" },
+  {
+    id: "01",
+    cat: "Meetings",
+    caption: "Project meeting with NKTI, SRIT, & MITSI",
+  },
   {
     id: "02",
     cat: "Meetings",
-    caption: "Coordination meeting with the system team",
+    caption:
+      "Coordination meeting with the NKTI Hemodialysis Department heads & SRIT team",
   },
   {
     id: "03",
-    cat: "Trainings",
-    caption: "Hands-on training at the workstation",
+    cat: "Interns",
+    caption: "Hands-on training and Orientation of systems to Interns",
   },
   {
     id: "04",
     cat: "Data Center",
-    caption: "Placing storage in the NKTI data center",
+    caption: "Working inside the NKTI data center rack",
   },
   {
     id: "05",
     cat: "Data Center",
-    caption: "Working inside the data center rack",
+    caption: "Working inside NKTI data center",
   },
   {
     id: "07",
     cat: "Data Center",
-    caption: "Storage installation in the data center",
+    caption: "Huwawei storage installation in NKTI data center",
   },
   {
     id: "08",
@@ -205,31 +210,33 @@ const PHOTOS = [
   {
     id: "10",
     cat: "Trainings",
-    caption: "Presenting the system to clinical staff",
+    caption: "Presenting the system to clinical staff; NKTI Doctors",
   },
-  { id: "12", cat: "Trainings", caption: "Orientation session" },
-  { id: "14", cat: "Meetings", caption: "Department coordination meeting" },
-  { id: "15", cat: "Meetings", caption: "Department coordination meeting" },
+  { id: "12", cat: "Interns", caption: "Orientation session to OLFU interns" },
+  { id: "14", cat: "Meetings", caption: "Lab Department coordination meeting" },
+  { id: "15", cat: "Meetings", caption: "Lab Department coordination meeting" },
   {
     id: "16",
     cat: "On-site",
-    caption: "On-site support at the laboratory counter",
+    caption: "On-site support at the laboratory reception",
   },
   {
     id: "18",
-    cat: "On-site",
-    caption: "Going through the system with laboratory staff",
+    cat: "Meetings",
+    caption:
+      "Going through the system with laboratory section chief (Flow Cytometry)",
   },
   {
     id: "19",
-    cat: "On-site",
-    caption: "Going through the system with laboratory staff",
+    cat: "Meetings",
+    caption:
+      "Going through the system with laboratory section chief (Flow Cytometry)",
   },
   { id: "20", cat: "Meetings", caption: "Project meeting" },
   {
     id: "21",
     cat: "On-site",
-    caption: "Showing nursing staff the system at the ward station",
+    caption: "Supporting nursing staff with the system at the ward station",
   },
   {
     id: "22",
@@ -238,8 +245,8 @@ const PHOTOS = [
   },
   {
     id: "23",
-    cat: "On-site",
-    caption: "Label printer and system walkthrough with laboratory staff",
+    cat: "Meetings",
+    caption: "System walkthrough with laboratory section chief (Molecular)",
   },
   {
     id: "24",
@@ -249,12 +256,12 @@ const PHOTOS = [
   {
     id: "25",
     cat: "On-site",
-    caption: "Walking the ward team through the system",
+    caption: "Walking the ward nurses through the system",
   },
   {
     id: "26",
     cat: "On-site",
-    caption: "Explaining the system screen to a nurse",
+    caption: "Explaining the system screen to a ward nurse",
   },
   { id: "27", cat: "On-site", caption: "Hands-on help at the nurses’ station" },
   { id: "28", cat: "On-site", caption: "Answering questions from ward staff" },
@@ -278,20 +285,25 @@ const PHOTOS = [
   {
     id: "34",
     cat: "Interns",
-    caption: "Intern batch with their certificates of completion",
+    caption: "Caloocan intern batch with their certificates of completion",
   },
   {
     id: "35",
-    cat: "Trainings",
-    caption: "Training session in the training room",
+    cat: "Interns",
+    caption:
+      "BestLink interns orientation training session in the training room",
   },
   { id: "36", cat: "Trainings", caption: "Fiber optic splicing demonstration" },
   {
     id: "37",
-    cat: "Trainings",
-    caption: "Hospital system training for new users",
+    cat: "Interns",
+    caption: "Hospital system training for new batch of interns",
   },
-  { id: "39", cat: "On-site", caption: "System demo with ward staff" },
+  {
+    id: "39",
+    cat: "On-site",
+    caption: "System demo with ward staff and head nurse",
+  },
   {
     id: "40",
     cat: "On-site",
@@ -305,16 +317,20 @@ const PHOTOS = [
   {
     id: "42",
     cat: "On-site",
-    caption: "Walking ward staff through the system",
+    caption: "Walking ward staff and head nurse through the system",
   },
   {
     id: "43",
     cat: "Meetings",
-    caption: "Presentation to hospital department staff",
+    caption: "System presentation to BACK office department staff",
   },
-  { id: "44", cat: "Data Center", caption: "Checking a network rack" },
+  {
+    id: "44",
+    cat: "Data Center",
+    caption: "Checking a network rack and CCTV at Department of Agriculture",
+  },
 ];
-const FEATURED_IDS = ["04", "09", "36", "37", "07", "35", "03", "10"];
+const FEATURED_IDS = ["04", "10", "35", "36", "42", "43", "12", "20"];
 
 const lightbox = $("lb");
 const gallery = $("gallery");
