@@ -655,7 +655,7 @@ footer {
   .tool {
     grid-template-columns: 1fr;
   }
-  .arch {
+  .portrait {
     max-width: 340px;
   }
   .stats {
@@ -766,11 +766,17 @@ footer {
   .hero .btn {
     font-size: clamp(16px, min(1.3vw, 2.2vh), 30px);
   }
-  .arch {
+  .portrait {
     width: auto;
+    aspect-ratio: 3 / 4;
     align-self: end;
     justify-self: end;
     height: min(calc(100vh - var(--nav-h) - var(--stats-h) - 3vh), 1100px);
+  }
+  .arch {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
   }
 
   .stats div {
@@ -793,30 +799,51 @@ footer {
   opacity: 0.75;
 }
 
-/* ===== Social icons in the hero (LinkedIn, GitHub) ===== */
-.social {
+/* ===== Social links: a dark pill on the edge of the photo ===== */
+.portrait {
+  position: relative;
+}
+.socials {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background: var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(20, 24, 31, 0.25);
+}
+.socials a {
   display: grid;
   place-items: center;
-  width: calc(3.4em + 4px);
-  height: calc(3.4em + 4px);
-  border: 2px solid var(--ink);
-  border-radius: 16px;
-  transition: 0.2s;
+  width: 2.8em;
+  height: 2.8em;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
 }
-.social svg {
-  width: 1.35em;
-  height: 1.35em;
-  fill: var(--ink);
-  transition: fill 0.2s;
-}
-.social:hover {
-  background: var(--ink);
-}
-.social:hover svg {
+.socials svg {
+  width: 1.3em;
+  height: 1.3em;
   fill: var(--paper);
 }
+.socials a:hover {
+  transform: scale(1.15);
+}
 @media (min-width: 861px) {
-  .hero .social {
-    font-size: clamp(16px, min(1.3vw, 2.2vh), 30px);
+  .socials {
+    left: 0;
+    bottom: clamp(16px, 3vh, 40px);
+    flex-direction: column;
+    transform: translateX(-50%);
+    font-size: clamp(14px, min(1.1vw, 2vh), 24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .socials a {
+    transition: none;
+  }
+  .socials a:hover {
+    transform: none;
   }
 }
