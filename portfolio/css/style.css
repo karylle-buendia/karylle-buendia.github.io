@@ -398,27 +398,7 @@ dialog p {
   }
 }
 
-/* ===== Contact and footer ===== */
-.contact {
-  background: var(--accent);
-  color: var(--ink);
-  text-align: left;
-}
-.contact a.big {
-  display: block;
-  font: 700 clamp(30px, 6vw, 130px)/1.05 var(--serif);
-  text-decoration: none;
-  word-break: break-word;
-  margin: 18px 0 28px;
-}
-.contact a.big:hover {
-  text-decoration: underline;
-}
-.contact .links {
-  display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
-}
+/* ===== Footer ===== */
 footer {
   padding: 22px var(--pad);
   display: flex;
@@ -811,4 +791,32 @@ footer {
   max-width: 62ch;
   margin: clamp(12px, 1.2vw, 22px) 0 0;
   opacity: 0.75;
+}
+
+/* ===== Social icons in the hero (LinkedIn, GitHub) ===== */
+.social {
+  display: grid;
+  place-items: center;
+  width: calc(3.4em + 4px);
+  height: calc(3.4em + 4px);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  transition: 0.2s;
+}
+.social svg {
+  width: 1.35em;
+  height: 1.35em;
+  fill: var(--ink);
+  transition: fill 0.2s;
+}
+.social:hover {
+  background: var(--ink);
+}
+.social:hover svg {
+  fill: var(--paper);
+}
+@media (min-width: 861px) {
+  .hero .social {
+    font-size: clamp(16px, min(1.3vw, 2.2vh), 30px);
+  }
 }
