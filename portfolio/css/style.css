@@ -1,3 +1,9 @@
+/* Karylle DC Buendia | portfolio styles
+
+   Order: 1 Tokens and base | 2 Shared button reset | 3 Components (top to bottom of the page)
+          | 4 Responsive, motion and print (all media queries live at the end, so they win the cascade) */
+
+/* ===== 1. Tokens and base ===== */
 :root {
   --paper: #e9e2d2;
   --ink: #14181f;
@@ -5,8 +11,9 @@
   --mute: rgba(20, 24, 31, 0.72);
   --card: rgba(20, 24, 31, 0.07);
   --line: rgba(20, 24, 31, 0.2);
+  --paper-line: rgba(233, 226, 210, 0.3); /* paper colour on dark sections */
   --serif: "Fraunces", Georgia, serif;
-  --mono: "IBM Plex Mono", monospace;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
   --sans: "Instrument Sans", system-ui, sans-serif;
   --pad: clamp(20px, 5vw, 120px);
 }
@@ -15,12 +22,17 @@
 }
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* anchor jumps stop below the sticky nav */
+  scrollbar-gutter: stable; /* no layout jump when a dialog locks scrolling */
 }
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 400 clamp(16px, 1.1vw, 22px)/1.6 var(--sans);
+  font: 400 clamp(16px, 1.1vw, 22px) / 1.6 var(--sans);
+}
+body:has(dialog[open]) {
+  overflow: hidden; /* page behind a modal dialog should not scroll */
 }
 img {
   max-width: 100%;
@@ -34,7 +46,7 @@ a {
   outline-offset: 3px;
 }
 .mono {
-  font: 500 clamp(11px, 0.8vw, 15px)/1.4 var(--mono);
+  font: 500 clamp(11px, 0.8vw, 15px) / 1.4 var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -59,33 +71,80 @@ em {
   background: linear-gradient(transparent 58%, var(--accent) 58%);
   padding: 0 0.08em;
 }
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 30;
+  padding: 0.6em 1em;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 8px;
+}
+.skip-link:focus {
+  top: 12px;
+}
+.noscript {
+  margin: 0;
+  padding: 16px var(--pad);
+  background: var(--accent);
+}
 
-/* ===== Navigation ===== */
+/* ===== 2. Shared button reset =====
+   Replaces the repeated `all: unset` blocks. Unlike `all: unset` it keeps the
+   global :focus-visible ring (that was missing on .step and .photos buttons). */
+.step,
+.photos button,
+.ggrid button,
+.chip,
+.arrow,
+.cert,
+.mail__menu a,
+.mail__menu button {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* ===== 3. Components ===== */
+
+/* --- Navigation --- */
 nav {
   position: sticky;
   top: 0;
   z-index: 20;
   display: flex;
+  flex-wrap: wrap; /* links stay reachable on phones instead of being hidden */
   justify-content: space-between;
   align-items: center;
+  gap: 4px 24px;
   padding: 14px var(--pad);
   background: rgba(233, 226, 210, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
+.nav__links {
+  display: flex;
+  gap: clamp(14px, 2vw, 40px);
+}
 nav a {
   text-decoration: none;
-  margin-left: clamp(14px, 2vw, 40px);
 }
 nav a:hover {
   box-shadow: inset 0 -0.45em 0 var(--accent);
 }
 nav .brand {
-  margin: 0;
   font-weight: 500;
 }
 
-/* ===== Dashboard (hero), mobile first. Desktop version is at the bottom ===== */
+/* --- Hero: base layout. The one-screen desktop version is in the responsive section --- */
 .hero {
   display: grid;
   grid-template-columns: 1.35fr 0.65fr;
@@ -112,6 +171,8 @@ nav .brand {
   padding: 0.9em 1.4em;
   border: 2px solid var(--ink);
   border-radius: 999px;
+  background: transparent; /* so <button class="btn"> doesn't get the browser's grey */
+  color: inherit;
   text-decoration: none;
   font: inherit;
   font-weight: 600;
@@ -127,6 +188,9 @@ nav .brand {
   border-color: var(--accent);
   color: var(--ink);
 }
+.portrait {
+  position: relative;
+}
 .arch {
   aspect-ratio: 3/4;
   background: var(--accent);
@@ -141,8 +205,70 @@ nav .brand {
   object-fit: cover;
   object-position: top;
 }
+/* Social links: a dark pill on the edge of the photo */
+.socials {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background: var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(20, 24, 31, 0.25);
+}
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 2.8em;
+  height: 2.8em;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+.socials svg {
+  width: 1.3em;
+  height: 1.3em;
+  fill: var(--paper);
+}
+.socials a:hover {
+  transform: scale(1.15);
+}
 
-/* ===== Key numbers ===== */
+/* Email menu (opens above the Email me button) */
+.mail {
+  position: relative;
+}
+.mail__menu {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  z-index: 10;
+  display: grid;
+  min-width: max-content;
+  padding: 8px;
+  background: var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(20, 24, 31, 0.3);
+}
+.mail__menu[hidden] {
+  display: none;
+}
+.mail__menu a,
+.mail__menu button {
+  padding: 0.7em 1.1em;
+  border-radius: 10px;
+  color: var(--paper);
+  font: 500 1rem var(--sans);
+}
+.mail__menu a:hover,
+.mail__menu button:hover,
+.mail__menu a:focus-visible,
+.mail__menu button:focus-visible {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* --- Key numbers --- */
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -160,13 +286,13 @@ nav .brand {
 }
 .stats b {
   display: block;
-  font: 700 clamp(40px, 5vw, 110px)/1 var(--serif);
+  font: 700 clamp(40px, 5vw, 110px) / 1 var(--serif);
 }
 .stats span {
   color: var(--mute);
 }
 
-/* ===== Dark sections (case study, field notes, certifications) ===== */
+/* --- Dark sections (case study, field notes, certifications) --- */
 .play,
 .field,
 .certs {
@@ -179,7 +305,8 @@ nav .brand {
   background: none;
   color: var(--accent);
 }
-/* ===== Case study: rollout stages ===== */
+
+/* --- Case study: rollout stages --- */
 .steps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -187,11 +314,8 @@ nav .brand {
   margin: clamp(28px, 4vw, 72px) 0 0;
 }
 .step {
-  all: unset;
-  box-sizing: border-box;
-  cursor: pointer;
   padding: 18px;
-  border: 1px solid rgba(243, 238, 227, 0.3);
+  border: 1px solid var(--paper-line);
   border-radius: 12px;
   transition: 0.2s;
 }
@@ -236,7 +360,10 @@ nav .brand {
   color: var(--accent);
 }
 
-/* ===== Toolbox cards ===== */
+/* --- Toolbox cards --- */
+#toolbox {
+  padding-bottom: clamp(24px, 3vw, 60px);
+}
 .tool {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -259,7 +386,61 @@ nav .brand {
   color: var(--mute);
 }
 
-/* ===== Field notes: photo mosaic and dialogs ===== */
+/* --- Skills (light section, dark tiles with logos) --- */
+.band {
+  padding-top: clamp(24px, 3vw, 60px);
+  padding-bottom: clamp(44px, 5.5vw, 120px);
+}
+.pills {
+  list-style: none;
+  margin: clamp(24px, 3vw, 56px) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(12px, 1.2vw, 22px);
+}
+.pills li {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.75em 1.4em 0.75em 1.1em;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: transform 0.2s ease;
+}
+.pills li:hover {
+  transform: scale(1.06);
+}
+.skill__logo {
+  width: 1.9em;
+  height: 1.9em;
+  object-fit: contain;
+  flex: none;
+}
+.skill__badge {
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  height: 1.9em;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  font: 700 0.8em var(--sans);
+}
+.skill__text small {
+  display: block;
+  margin-top: 0.15em;
+  font-weight: 400;
+  font-size: 0.75em;
+  opacity: 0.7;
+}
+
+/* --- Field notes: photo mosaic --- */
 .photos {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -267,19 +448,19 @@ nav .brand {
   gap: 12px;
   margin-top: clamp(28px, 4vw, 72px);
 }
-.photos button {
-  all: unset;
-  cursor: zoom-in;
-  border-radius: 12px;
-  overflow: hidden;
-  position: relative;
-}
+/* These two position rules depend on FEATURED_PHOTO_IDS order in data.js */
 .photos button:nth-child(1) {
   grid-column: span 2;
   grid-row: span 2;
 }
 .photos button:nth-child(4) {
   grid-column: span 2;
+}
+.photos button {
+  cursor: zoom-in;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
 }
 .photos img {
   width: 100%;
@@ -300,6 +481,17 @@ nav .brand {
   color: #fff;
   font-size: 0.8em;
 }
+.field .btn {
+  margin-top: clamp(24px, 3vw, 56px);
+  border-color: var(--paper);
+}
+.field .btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* --- Dialogs: photo viewer, certificate viewer, full gallery --- */
 dialog {
   border: 0;
   border-radius: 14px;
@@ -317,8 +509,71 @@ dialog img {
 dialog p {
   margin: 8px 4px 0;
 }
+.gallery {
+  width: min(96vw, 1800px);
+  height: 92vh;
+  padding: clamp(16px, 2vw, 40px);
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--paper-line);
+  border-radius: 16px;
+  overflow: auto;
+}
+.gallery::backdrop {
+  background: rgba(20, 24, 31, 0.9);
+}
+.gbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chip {
+  padding: 0.4em 1em;
+  border: 1.5px solid var(--paper);
+  border-radius: 999px;
+  font: 500 clamp(11px, 0.8vw, 15px) var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.chip[aria-pressed="true"],
+.chip:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.ggrid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(clamp(160px, 16vw, 320px), 1fr)
+  );
+  gap: 10px;
+}
+.ggrid button {
+  cursor: zoom-in;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+.ggrid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.ggrid button:hover img {
+  transform: scale(1.05);
+}
 
-/* ===== Education ===== */
+/* --- Education --- */
 .edu {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -391,176 +646,13 @@ dialog p {
   font: 700 clamp(36px, 4vw, 96px) / 1 var(--serif);
   color: var(--accent);
 }
-@media (max-width: 860px) {
-  .seal {
-    position: static;
-    margin-top: 20px;
-  }
-}
 
-/* ===== Footer ===== */
-footer {
-  padding: 22px var(--pad);
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
+/* --- Certifications carousel --- */
+.certs__lead {
+  max-width: 62ch;
+  margin: clamp(12px, 1.2vw, 22px) 0 0;
+  opacity: 0.75;
 }
-
-/* ===== Skills (light section, dark display tiles with logos) ===== */
-#toolbox {
-  padding-bottom: clamp(24px, 3vw, 60px);
-}
-.band {
-  padding-top: clamp(24px, 3vw, 60px);
-  padding-bottom: clamp(44px, 5.5vw, 120px);
-}
-.pills {
-  list-style: none;
-  margin: clamp(24px, 3vw, 56px) 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(12px, 1.2vw, 22px);
-}
-.pills li {
-  display: flex;
-  align-items: center;
-  gap: 0.8em;
-  padding: 0.75em 1.4em 0.75em 1.1em;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 18px;
-  font-weight: 600;
-  line-height: 1.2;
-  transition: transform 0.2s ease;
-}
-.pills li:hover {
-  transform: scale(1.06);
-}
-.skill__logo {
-  width: 1.9em;
-  height: 1.9em;
-  object-fit: contain;
-  flex: none;
-}
-.skill__badge {
-  display: grid;
-  place-items: center;
-  width: 1.9em;
-  height: 1.9em;
-  flex: none;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--ink);
-  font: 700 0.8em var(--sans);
-}
-.skill__text small {
-  display: block;
-  margin-top: 0.15em;
-  font-weight: 400;
-  font-size: 0.75em;
-  opacity: 0.7;
-}
-@media (prefers-reduced-motion: reduce) {
-  .pills li {
-    transition: none;
-  }
-  .pills li:hover {
-    transform: none;
-  }
-}
-
-/* ===== See-all button and photo gallery ===== */
-.field .btn {
-  margin-top: clamp(24px, 3vw, 56px);
-  background: none;
-  border-color: var(--paper);
-  color: var(--paper);
-  cursor: pointer;
-  font: 600 1em var(--sans);
-}
-.field .btn:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--ink);
-}
-.gallery {
-  width: min(96vw, 1800px);
-  height: 92vh;
-  padding: clamp(16px, 2vw, 40px);
-  background: var(--ink);
-  color: var(--paper);
-  border: 1px solid rgba(233, 226, 210, 0.3);
-  border-radius: 16px;
-  overflow: auto;
-}
-.gallery::backdrop {
-  background: rgba(20, 24, 31, 0.9);
-}
-.gbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
-.chips {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.chip {
-  all: unset;
-  cursor: pointer;
-  padding: 0.4em 1em;
-  border: 1.5px solid var(--paper);
-  border-radius: 999px;
-  font: 500 clamp(11px, 0.8vw, 15px) var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.chip[aria-pressed="true"],
-.chip:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--ink);
-}
-.ggrid {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(clamp(160px, 16vw, 320px), 1fr)
-  );
-  gap: 10px;
-}
-.ggrid button {
-  all: unset;
-  cursor: zoom-in;
-  border-radius: 10px;
-  overflow: hidden;
-  aspect-ratio: 4/3;
-}
-.ggrid img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s;
-}
-.ggrid button:hover img {
-  transform: scale(1.05);
-}
-.chip:focus-visible,
-.ggrid button:focus-visible,
-.arrow:focus-visible,
-.cert:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* ===== Certifications carousel ===== */
 .certs .cstage {
   display: flex;
   align-items: center;
@@ -568,8 +660,6 @@ footer {
   margin-top: clamp(24px, 3vw, 56px);
 }
 .arrow {
-  all: unset;
-  cursor: pointer;
   color: var(--paper);
   font-size: clamp(26px, 2.8vw, 56px);
   padding: 8px;
@@ -597,7 +687,6 @@ footer {
   scroll-snap-align: start;
 }
 .cert {
-  all: unset;
   cursor: zoom-in;
   display: block;
   width: 100%;
@@ -625,18 +714,17 @@ footer {
   font-weight: 400;
   opacity: 0.7;
 }
-@media (max-width: 860px) {
-  .ctrack li {
-    flex-basis: calc(50% - 10px);
-  }
-}
-@media (max-width: 480px) {
-  .ctrack li {
-    flex-basis: 80%;
-  }
+
+/* --- Footer --- */
+footer {
+  padding: 22px var(--pad);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-/* ===== Scroll reveal and responsive rules ===== */
+/* --- Scroll reveal (the "js" class is set by main.js, so content stays visible without JavaScript) --- */
 .js .reveal {
   opacity: 0;
   transform: translateY(18px);
@@ -648,86 +736,10 @@ footer {
   opacity: 1;
   transform: none;
 }
-@media (max-width: 860px) {
-  .hero,
-  .panel,
-  .edu,
-  .tool {
-    grid-template-columns: 1fr;
-  }
-  .portrait {
-    max-width: 340px;
-  }
-  .stats {
-    grid-template-columns: 1fr 1fr;
-  }
-  .stats div:nth-child(3) {
-    border-left: 0;
-    padding-left: 0;
-  }
-  .steps {
-    grid-template-columns: 1fr 1fr;
-  }
-  .photos {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 150px;
-  }
-  .photos button:nth-child(n) {
-    grid-column: auto;
-    grid-row: auto;
-  }
-  nav a:not(.brand) {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .js .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
 
-/* ===== Email menu (opens above the Email me button) ===== */
-.mail {
-  position: relative;
-}
-.mail__menu {
-  position: absolute;
-  bottom: calc(100% + 10px);
-  left: 0;
-  z-index: 10;
-  display: grid;
-  min-width: max-content;
-  padding: 8px;
-  background: var(--ink);
-  border-radius: 14px;
-  box-shadow: 0 12px 32px rgba(20, 24, 31, 0.3);
-}
-.mail__menu[hidden] {
-  display: none;
-}
-.mail__menu a,
-.mail__menu button {
-  all: unset;
-  cursor: pointer;
-  padding: 0.7em 1.1em;
-  border-radius: 10px;
-  color: var(--paper);
-  font: 500 1rem var(--sans);
-}
-.mail__menu a:hover,
-.mail__menu button:hover,
-.mail__menu a:focus-visible,
-.mail__menu button:focus-visible {
-  background: var(--accent);
-  color: var(--ink);
-}
+/* ===== 4. Responsive, motion and print ===== */
 
-/* ===== Dashboard on desktop: hero + stats fit on one screen =====
+/* Desktop: hero + stats fit on one screen.
    --nav-h and --stats-h are the heights reserved for the nav and the stats strip.
    If the stats get cut off at the bottom of the screen, raise --stats-h. */
 @media (min-width: 861px) {
@@ -778,6 +790,13 @@ footer {
     height: 100%;
     aspect-ratio: auto;
   }
+  .socials {
+    left: 0;
+    bottom: clamp(16px, 3vh, 40px);
+    flex-direction: column;
+    transform: translateX(-50%);
+    font-size: clamp(14px, min(1.1vw, 2vh), 24px);
+  }
 
   .stats div {
     padding-block: clamp(10px, 1.6vh, 28px);
@@ -792,58 +811,71 @@ footer {
   }
 }
 
-/* ===== Certifications intro line ===== */
-.certs__lead {
-  max-width: 62ch;
-  margin: clamp(12px, 1.2vw, 22px) 0 0;
-  opacity: 0.75;
-}
-
-/* ===== Social links: a dark pill on the edge of the photo ===== */
-.portrait {
-  position: relative;
-}
-.socials {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  display: flex;
-  gap: 6px;
-  padding: 6px;
-  background: var(--ink);
-  border-radius: 999px;
-  box-shadow: 0 10px 24px rgba(20, 24, 31, 0.25);
-}
-.socials a {
-  display: grid;
-  place-items: center;
-  width: 2.8em;
-  height: 2.8em;
-  border-radius: 50%;
-  transition: transform 0.2s ease;
-}
-.socials svg {
-  width: 1.3em;
-  height: 1.3em;
-  fill: var(--paper);
-}
-.socials a:hover {
-  transform: scale(1.15);
-}
-@media (min-width: 861px) {
-  .socials {
-    left: 0;
-    bottom: clamp(16px, 3vh, 40px);
-    flex-direction: column;
-    transform: translateX(-50%);
-    font-size: clamp(14px, min(1.1vw, 2vh), 24px);
+/* Tablet and phone */
+@media (max-width: 860px) {
+  .hero,
+  .panel,
+  .edu,
+  .tool {
+    grid-template-columns: 1fr;
+  }
+  .portrait {
+    max-width: 340px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stats div:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+  .photos {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 150px;
+  }
+  .photos button:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .seal {
+    position: static;
+    margin-top: 20px;
+  }
+  .ctrack li {
+    flex-basis: calc(50% - 10px);
   }
 }
+@media (max-width: 480px) {
+  .ctrack li {
+    flex-basis: 80%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .pills li,
   .socials a {
     transition: none;
   }
+  .pills li:hover,
   .socials a:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  .js .reveal {
+    opacity: 1;
     transform: none;
   }
 }
